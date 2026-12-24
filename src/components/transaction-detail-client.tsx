@@ -726,11 +726,8 @@ export function TransactionDetailClient({
                     </div>
 
                     {isDraft ? (
-                      <div className="mt-3 flex items-center gap-2 rounded-md border border-[#E2E8F0] bg-[#F7F9FB] px-3 py-2 text-xs text-[#475569]">
-                        <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#A16207]" aria-hidden="true" />
-                        <span>
-                          Unverified Draft: Hidden from Investor and Investee portals and excluded from all procurement shortfall and exposure metrics.
-                        </span>
+                      <div className="mt-3 rounded-md border border-[#E2E8F0] bg-[#F7F9FB] px-3 py-2 text-xs text-[#475569]">
+                        Unverified Draft: Hidden from Investor and Investee portals and excluded from all procurement shortfall and exposure metrics.
                       </div>
                     ) : null}
 
@@ -1306,11 +1303,7 @@ export function TransactionDetailClient({
                 </div>
 
                 {isPriceStale(detail.marketPrice.fetched_at, 12) ? (
-                  <div className="mt-3 flex items-center gap-2 rounded-md border border-[#E2E8F0] bg-[#F7F9FB] px-3 py-2 text-xs text-[#475569]">
-                    <span
-                      className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#A16207]"
-                      aria-hidden="true"
-                    />
+                  <div className="mt-3 rounded-md border border-[#E2E8F0] bg-[#F7F9FB] px-3 py-2 text-xs text-[#475569]">
                     Cached snapshot is older than 12 hours. Refresh market data from the Prudent portal when external feeds are reachable.
                   </div>
                 ) : null}

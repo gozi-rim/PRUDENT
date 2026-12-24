@@ -8,13 +8,6 @@ interface MetricCardProps {
   mono?: boolean;
 }
 
-const DOT_CLASSES = {
-  default: "",
-  verified: "bg-[#1E6B45]",
-  draft: "bg-[#A16207]",
-  risk: "bg-[#991B1B]",
-};
-
 export function MetricCard({
   label,
   value,
@@ -36,17 +29,13 @@ export function MetricCard({
         {value}
       </p>
       {sublabel ? (
-        <p className="mt-1 flex items-center gap-1.5 text-xs text-[#64748B]">
-          {tone !== "default" ? (
-            <span
-              className={cn(
-                "h-1.5 w-1.5 shrink-0 rounded-full",
-                DOT_CLASSES[tone]
-              )}
-              aria-hidden="true"
-            />
-          ) : null}
-          <span>{sublabel}</span>
+        <p
+          className={cn(
+            "mt-1 text-xs",
+            tone === "risk" ? "text-[#991B1B]" : "text-[#64748B]"
+          )}
+        >
+          {sublabel}
         </p>
       ) : null}
     </div>

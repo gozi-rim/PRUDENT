@@ -146,11 +146,7 @@ export function MarketOverviewSection({
                     Updated: {formatTimestamp(price.fetched_at)}
                   </p>
                   {stale ? (
-                    <p className="flex items-center gap-1.5 font-medium text-[#475569]">
-                      <span
-                        className="h-1.5 w-1.5 rounded-full bg-[#A16207]"
-                        aria-hidden="true"
-                      />
+                    <p className="font-medium text-[#92400E]">
                       Stale cached data (older than 12 hours)
                     </p>
                   ) : null}
