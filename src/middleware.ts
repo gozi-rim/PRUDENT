@@ -59,7 +59,7 @@ export async function middleware(request: NextRequest) {
     return NextResponse.redirect(loginUrl);
   }
 
-  if (user && (pathname === "/" || pathname === "/login")) {
+  if (user && pathname === "/login") {
     const { data: profile } = await supabase
       .from("profiles")
       .select("role")
