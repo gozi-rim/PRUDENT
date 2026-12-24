@@ -108,6 +108,15 @@ export function PortalShell({
           </Link>
           <button
             type="button"
+            onClick={() => setSidebarOpen(false)}
+            className="hidden rounded-md p-1 text-slate-300 transition-colors hover:bg-white/10 hover:text-white active:scale-[0.98] lg:inline-flex"
+            aria-label="Collapse sidebar"
+            aria-expanded={sidebarOpen}
+          >
+            <PanelLeftClose className="h-4 w-4" strokeWidth={1.75} />
+          </button>
+          <button
+            type="button"
             onClick={() => setMobileOpen(false)}
             className="rounded-md p-1 text-slate-300 transition-colors hover:bg-white/10 hover:text-white active:scale-[0.98] lg:hidden"
             aria-label="Close navigation menu"
@@ -216,19 +225,17 @@ export function PortalShell({
             >
               <Menu className="h-5 w-5" strokeWidth={1.75} />
             </button>
-            <button
-              type="button"
-              onClick={() => setSidebarOpen((open) => !open)}
-              className="hidden rounded-md p-1.5 text-[#475569] transition-colors hover:bg-[#F1F5F9] hover:text-[#1E293B] active:scale-[0.98] lg:inline-flex"
-              aria-label={sidebarOpen ? "Collapse sidebar" : "Expand sidebar"}
-              aria-expanded={sidebarOpen}
-            >
-              {sidebarOpen ? (
-                <PanelLeftClose className="h-5 w-5" strokeWidth={1.75} />
-              ) : (
+            {!sidebarOpen ? (
+              <button
+                type="button"
+                onClick={() => setSidebarOpen(true)}
+                className="hidden rounded-md p-1.5 text-[#475569] transition-colors hover:bg-[#F1F5F9] hover:text-[#1E293B] active:scale-[0.98] lg:inline-flex"
+                aria-label="Expand sidebar"
+                aria-expanded={sidebarOpen}
+              >
                 <PanelLeftOpen className="h-5 w-5" strokeWidth={1.75} />
-              )}
-            </button>
+              </button>
+            ) : null}
             <span className="text-sm font-medium text-[#1E293B]">
               {organizationName}
             </span>
