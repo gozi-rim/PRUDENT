@@ -8,6 +8,7 @@ import {
 } from "lucide-react";
 import { getCurrentUserContext, getPortalPathForRole } from "@/lib/auth";
 import { BrandLogo } from "@/components/brand-logo";
+import { HeroVisualCycle } from "@/components/hero-visual-cycle";
 
 export default async function LandingPage() {
   const context = await getCurrentUserContext();
@@ -139,128 +140,9 @@ export default async function LandingPage() {
             </div>
           </div>
 
-          {/* Authentic Oversight Snapshot Artifact */}
+          {/* Cycling Editorial Hero Visuals (transparent blend on white canvas) */}
           <div className="animate-fade-up lg:col-span-6" style={{ animationDelay: "60ms" }}>
-            <div className="overflow-hidden rounded-lg border border-[#CBD5E1] bg-white shadow-xs">
-              <div className="flex items-center justify-between bg-[#0F2942] px-5 py-3.5 text-white">
-                <div>
-                  <p className="text-xs font-semibold tracking-tight">
-                    Portfolio Oversight Snapshot
-                  </p>
-                  <p className="text-[11px] text-slate-300">
-                    Verified records only. Drafts excluded from figures.
-                  </p>
-                </div>
-                <span className="rounded border border-white/20 bg-white/10 px-2 py-0.5 text-[10px] font-medium uppercase tracking-wide">
-                  Sample Ledger
-                </span>
-              </div>
-
-              <div className="grid grid-cols-2 divide-x divide-[#E2E8F0] border-b border-[#E2E8F0] bg-[#F7F9FB]">
-                <div className="px-5 py-4">
-                  <p className="text-[11px] font-medium uppercase tracking-wide text-[#64748B]">
-                    Total Capital Deployed
-                  </p>
-                  <p className="mt-1 text-xl font-semibold tabular-nums text-[#1E293B]">
-                    ₦210,000,000
-                  </p>
-                </div>
-                <div className="px-5 py-4">
-                  <p className="text-[11px] font-medium uppercase tracking-wide text-[#64748B]">
-                    Outstanding Exposure
-                  </p>
-                  <p className="mt-1 text-xl font-semibold tabular-nums text-[#1E293B]">
-                    ₦180,000,000
-                  </p>
-                </div>
-              </div>
-
-              <div className="divide-y divide-[#E2E8F0]">
-                {[
-                  {
-                    ref: "TXN-2026-001",
-                    name: "Alpha Commodities",
-                    commodity: "Sesame",
-                    investor: "Investor A",
-                    outstanding: "₦80,000,000",
-                    volume: "80 / 100 MT",
-                    pct: 80,
-                    alert: "20% Shortfall",
-                    atRisk: true,
-                  },
-                  {
-                    ref: "TXN-2026-002",
-                    name: "Horizon Trading",
-                    commodity: "Soybeans",
-                    investor: "Investor A",
-                    outstanding: "₦50,000,000",
-                    volume: "115 / 120 MT",
-                    pct: 96,
-                    alert: "On Track",
-                    atRisk: false,
-                  },
-                  {
-                    ref: "TXN-2026-003",
-                    name: "Meridian Minerals",
-                    commodity: "Lithium",
-                    investor: "Investor B",
-                    outstanding: "₦50,000,000",
-                    volume: "14.5 / 15 MT",
-                    pct: 97,
-                    alert: "On Track",
-                    atRisk: false,
-                  },
-                ].map((row) => (
-                  <div key={row.ref} className="px-5 py-4">
-                    <div className="flex items-start justify-between gap-3">
-                      <div>
-                        <p className="text-sm font-semibold text-[#1E293B]">
-                          {row.name}
-                        </p>
-                        <p className="text-xs text-[#64748B]">
-                          <span className="tabular-nums">{row.ref}</span> |{" "}
-                          {row.commodity} | {row.investor}
-                        </p>
-                      </div>
-                      <div className="text-right">
-                        <p className="text-sm font-semibold tabular-nums text-[#1E293B]">
-                          {row.outstanding}
-                        </p>
-                        <p
-                          className={
-                            row.atRisk
-                              ? "text-[11px] font-medium text-[#991B1B]"
-                              : "text-[11px] font-medium text-[#1E6B45]"
-                          }
-                        >
-                          {row.alert}
-                        </p>
-                      </div>
-                    </div>
-                    <div className="mt-3 flex items-center gap-3">
-                      <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-[#E2E8F0]">
-                        <div
-                          className={
-                            row.atRisk
-                              ? "h-full rounded-full bg-[#991B1B]"
-                              : "h-full rounded-full bg-[#0F2942]"
-                          }
-                          style={{ width: `${row.pct}%` }}
-                        />
-                      </div>
-                      <span className="shrink-0 text-[11px] tabular-nums text-[#475569]">
-                        {row.volume}
-                      </span>
-                    </div>
-                  </div>
-                ))}
-              </div>
-
-              <div className="flex items-center justify-between border-t border-[#E2E8F0] bg-[#F7F9FB] px-5 py-3 text-[11px] text-[#64748B]">
-                <span>Append-only verification &amp; audit trail</span>
-                <span className="tabular-nums">Inv A: ₦130M | Inv B: ₦50M</span>
-              </div>
-            </div>
+            <HeroVisualCycle />
           </div>
         </div>
       </section>

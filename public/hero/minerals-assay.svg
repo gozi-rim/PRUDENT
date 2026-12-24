@@ -1,0 +1,70 @@
+<svg width="640" height="480" viewBox="0 0 640 480" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Minimalist ground horizon line and subtle base shadow -->
+  <line x1="76" y1="392" x2="564" y2="392" stroke="#CBD5E1" stroke-width="1.5" stroke-linecap="round"/>
+  <ellipse cx="320" cy="396" rx="216" ry="7" fill="#0F2942" fill-opacity="0.05"/>
+
+  <!-- Subtle drafting guides -->
+  <g opacity="0.35">
+    <line x1="112" y1="114" x2="528" y2="114" stroke="#CBD5E1" stroke-width="1" stroke-dasharray="3 5"/>
+    <line x1="112" y1="226" x2="528" y2="226" stroke="#CBD5E1" stroke-width="1" stroke-dasharray="3 5"/>
+    <circle cx="112" cy="114" r="2" fill="#94A3B8"/>
+    <circle cx="528" cy="226" r="2" fill="#94A3B8"/>
+  </g>
+
+  <!-- Precision analytical laboratory balance scale -->
+  <g>
+    <!-- Scale base -->
+    <rect x="136" y="330" width="212" height="62" rx="6" fill="#0F2942"/>
+    <rect x="136" y="330" width="212" height="14" rx="4" fill="#1B3B5A"/>
+    <!-- Front control panel (abstract, no text) -->
+    <rect x="158" y="355" width="96" height="22" rx="3" fill="#EDF2F7"/>
+    <line x1="170" y1="366" x2="232" y2="366" stroke="#0F2942" stroke-width="2" stroke-linecap="round"/>
+    <circle cx="280" cy="366" r="4" fill="#94A3B8"/>
+    <circle cx="298" cy="366" r="4" fill="#94A3B8"/>
+    <circle cx="316" cy="366" r="4" fill="#FFFFFF"/>
+
+    <!-- Glass draft shield enclosure -->
+    <rect x="154" y="138" width="176" height="192" rx="3" fill="#EDF2F7" fill-opacity="0.35" stroke="#64748B" stroke-width="1.5"/>
+    <!-- Subtle diagonal glass reflection -->
+    <line x1="174" y1="158" x2="210" y2="226" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" opacity="0.8"/>
+    <line x1="186" y1="152" x2="214" y2="204" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" opacity="0.6"/>
+    <!-- Top cap frame -->
+    <rect x="148" y="130" width="188" height="10" rx="2" fill="#0F2942"/>
+    <!-- Side sliding handle -->
+    <rect x="146" y="220" width="8" height="28" rx="2" fill="#64748B"/>
+    <rect x="330" y="220" width="8" height="28" rx="2" fill="#64748B"/>
+
+    <!-- Weighing pan -->
+    <line x1="242" y1="306" x2="242" y2="330" stroke="#475569" stroke-width="6"/>
+    <rect x="184" y="298" width="116" height="8" rx="2" fill="#64748B"/>
+
+    <!-- Lithium mineral specimen sitting on weighing pan -->
+    <polygon points="204,298 220,256 250,248 278,270 282,298" fill="#E5E0D8" stroke="#0F2942" stroke-width="1.6" stroke-linejoin="round"/>
+    <polygon points="220,256 250,248 246,278 212,282" fill="#FFFFFF" stroke="#0F2942" stroke-width="1.2" stroke-linejoin="round"/>
+    <polygon points="250,248 278,270 282,298 246,278" fill="#0F2942" fill-opacity="0.12" stroke="#0F2942" stroke-width="1.2" stroke-linejoin="round"/>
+  </g>
+
+  <!-- Large faceted lithium ore cluster on right -->
+  <g>
+    <polygon points="376,392 396,318 446,294 494,328 504,392" fill="#FFFFFF" stroke="#0F2942" stroke-width="1.75" stroke-linejoin="round"/>
+    <polygon points="396,318 446,294 440,348 386,360" fill="#EDF2F7" stroke="#0F2942" stroke-width="1.2" stroke-linejoin="round"/>
+    <polygon points="446,294 494,328 504,392 440,348" fill="#0F2942" fill-opacity="0.09" stroke="#0F2942" stroke-width="1.2" stroke-linejoin="round"/>
+
+    <!-- Smaller front crystalline specimen -->
+    <polygon points="348,392 364,344 404,350 416,392" fill="#E5E0D8" stroke="#475569" stroke-width="1.5" stroke-linejoin="round"/>
+    <polygon points="364,344 388,368 384,392 348,392" fill="#F2EFEA" stroke="#475569" stroke-width="1" stroke-linejoin="round"/>
+  </g>
+
+  <!-- Sealed assay sample canisters -->
+  <g>
+    <rect x="478" y="218" width="52" height="72" rx="4" fill="#FFFFFF" stroke="#1B3B5A" stroke-width="1.5"/>
+    <rect x="474" y="208" width="60" height="12" rx="2" fill="#0F2942"/>
+    <rect x="488" y="236" width="32" height="30" rx="2" fill="#EDF2F7" stroke="#CBD5E1" stroke-width="1"/>
+    <line x1="494" y1="246" x2="514" y2="246" stroke="#64748B" stroke-width="1.2" stroke-linecap="round"/>
+    <line x1="494" y1="255" x2="508" y2="255" stroke="#94A3B8" stroke-width="1.2" stroke-linecap="round"/>
+
+    <rect x="410" y="182" width="44" height="58" rx="3" fill="#FFFFFF" stroke="#64748B" stroke-width="1.4"/>
+    <rect x="406" y="174" width="52" height="10" rx="2" fill="#64748B"/>
+    <rect x="418" y="198" width="28" height="22" rx="2" fill="#E5E0D8" fill-opacity="0.7"/>
+  </g>
+</svg>
