@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { getCurrentUserContext } from "@/lib/auth";
-import { createClient } from "@/lib/supabase/server";
+import { toFriendlyError } from "@/lib/errors";
+import { createAdminClient } from "@/lib/supabase/admin";
 import { createReportSchema } from "@/lib/validation";
 
 export async function POST(
@@ -28,7 +29,7 @@ export async function POST(
     );
   }
 
-  const supabase = await createClient();
+  const supabase = createAdminClient();
   const { data: tx } = await supabase
     .from("transactions")
     .select("id, reference_code")
@@ -65,8 +66,9 @@ export async function POST(
     .single();
 
   if (error || !report) {
+    console.error("Reports POST error:", error);
     return NextResponse.json(
-      { error: error?.message ?? "Failed to save draft report." },
+      { error: toFriendlyError(error, "Could not save draft report. Please try again.") },
       { status: 400 }
     );
   }

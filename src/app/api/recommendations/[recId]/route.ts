@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { getCurrentUserContext } from "@/lib/auth";
-import { createClient } from "@/lib/supabase/server";
+import { toFriendlyError } from "@/lib/errors";
+import { createAdminClient } from "@/lib/supabase/admin";
 import { updateRecommendationSchema } from "@/lib/validation";
 
 export async function PATCH(
@@ -28,7 +29,7 @@ export async function PATCH(
     );
   }
 
-  const supabase = await createClient();
+  const supabase = createAdminClient();
   const { data: before } = await supabase
     .from("recommendations")
     .select("*")
@@ -50,8 +51,9 @@ export async function PATCH(
     .single();
 
   if (error || !data) {
+    console.error("Recommendations PATCH error:", error);
     return NextResponse.json(
-      { error: error?.message ?? "Failed to update recommendation." },
+      { error: toFriendlyError(error, "Could not update recommendation. Please try again.") },
       { status: 400 }
     );
   }

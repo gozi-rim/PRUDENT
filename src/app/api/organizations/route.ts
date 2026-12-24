@@ -1,5 +1,7 @@
 import { NextResponse } from "next/server";
 import { getCurrentUserContext } from "@/lib/auth";
+import { toFriendlyError } from "@/lib/errors";
+import { createAdminClient } from "@/lib/supabase/admin";
 import { createClient } from "@/lib/supabase/server";
 import { createOrganizationSchema } from "@/lib/validation";
 
@@ -16,7 +18,11 @@ export async function GET() {
     .order("name");
 
   if (error) {
-    return NextResponse.json({ error: error.message }, { status: 500 });
+    console.error("Organizations GET error:", error);
+    return NextResponse.json(
+      { error: toFriendlyError(error, "Could not load organizations. Please try again.") },
+      { status: 500 }
+    );
   }
 
   return NextResponse.json({ organizations: data ?? [] });
@@ -43,7 +49,7 @@ export async function POST(request: Request) {
     );
   }
 
-  const supabase = await createClient();
+  const supabase = createAdminClient();
   const { data, error } = await supabase
     .from("organizations")
     .insert({
@@ -55,8 +61,12 @@ export async function POST(request: Request) {
     .select("*")
     .single();
 
-  if (error) {
-    return NextResponse.json({ error: error.message }, { status: 400 });
+  if (error || !data) {
+    console.error("Organizations POST error:", error);
+    return NextResponse.json(
+      { error: toFriendlyError(error, "Could not save organization. Please try again.") },
+      { status: 400 }
+    );
   }
 
   await supabase.from("audit_logs").insert({

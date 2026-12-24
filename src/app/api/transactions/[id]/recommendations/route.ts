@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { getCurrentUserContext } from "@/lib/auth";
-import { createClient } from "@/lib/supabase/server";
+import { toFriendlyError } from "@/lib/errors";
+import { createAdminClient } from "@/lib/supabase/admin";
 import { createRecommendationSchema } from "@/lib/validation";
 
 export async function POST(
@@ -28,7 +29,7 @@ export async function POST(
     );
   }
 
-  const supabase = await createClient();
+  const supabase = createAdminClient();
   const { data: recommendation, error } = await supabase
     .from("recommendations")
     .insert({
@@ -44,8 +45,9 @@ export async function POST(
     .single();
 
   if (error || !recommendation) {
+    console.error("Recommendations POST error:", error);
     return NextResponse.json(
-      { error: error?.message ?? "Failed to create recommendation." },
+      { error: toFriendlyError(error, "Could not publish recommendation. Please try again.") },
       { status: 400 }
     );
   }

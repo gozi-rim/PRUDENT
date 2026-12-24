@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { getCurrentUserContext } from "@/lib/auth";
-import { createClient } from "@/lib/supabase/server";
+import { toFriendlyError } from "@/lib/errors";
+import { createAdminClient } from "@/lib/supabase/admin";
 
 export async function POST(
   _request: Request,
@@ -18,7 +19,7 @@ export async function POST(
     );
   }
 
-  const supabase = await createClient();
+  const supabase = createAdminClient();
   const { data: report, error: fetchError } = await supabase
     .from("monitoring_reports")
     .select("*")
@@ -67,8 +68,9 @@ export async function POST(
     .single();
 
   if (updateError || !publishedReport) {
+    console.error("Report publish error:", updateError);
     return NextResponse.json(
-      { error: updateError?.message ?? "Failed to publish report." },
+      { error: toFriendlyError(updateError, "Could not publish report. Please try again.") },
       { status: 500 }
     );
   }

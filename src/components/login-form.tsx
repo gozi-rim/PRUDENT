@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { ShieldCheck } from "lucide-react";
+import { toFriendlyError } from "@/lib/errors";
 import { createClient } from "@/lib/supabase/client";
 
 const DEMO_ACCOUNTS = [
@@ -59,7 +60,7 @@ export function LoginForm() {
         });
 
       if (signInError || !data.user) {
-        setError(signInError?.message ?? "Invalid email or password.");
+        setError(toFriendlyError(signInError, "Incorrect email or password."));
         return;
       }
 

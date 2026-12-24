@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { getCurrentUserContext } from "@/lib/auth";
-import { createClient } from "@/lib/supabase/server";
+import { toFriendlyError } from "@/lib/errors";
+import { createAdminClient } from "@/lib/supabase/admin";
 import { createAlertSchema } from "@/lib/validation";
 
 export async function POST(
@@ -28,7 +29,7 @@ export async function POST(
     );
   }
 
-  const supabase = await createClient();
+  const supabase = createAdminClient();
   const { data: alert, error } = await supabase
     .from("risk_alerts")
     .insert({
@@ -45,8 +46,9 @@ export async function POST(
     .single();
 
   if (error || !alert) {
+    console.error("Alerts POST error:", error);
     return NextResponse.json(
-      { error: error?.message ?? "Failed to create risk alert." },
+      { error: toFriendlyError(error, "Could not create alert. Please try again.") },
       { status: 400 }
     );
   }

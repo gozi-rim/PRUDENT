@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { getCurrentUserContext } from "@/lib/auth";
-import { createClient } from "@/lib/supabase/server";
+import { toFriendlyError } from "@/lib/errors";
+import { createAdminClient } from "@/lib/supabase/admin";
 import { createTransactionSchema } from "@/lib/validation";
 
 export async function POST(request: Request) {
@@ -24,7 +25,7 @@ export async function POST(request: Request) {
     );
   }
 
-  const supabase = await createClient();
+  const supabase = createAdminClient();
   const suffix = String(Math.floor(100 + Math.random() * 899));
   const referenceCode =
     parsed.data.reference_code && parsed.data.reference_code.length > 0
@@ -58,8 +59,9 @@ export async function POST(request: Request) {
     .single();
 
   if (txError || !tx) {
+    console.error("Transactions POST error:", txError);
     return NextResponse.json(
-      { error: txError?.message ?? "Failed to create transaction." },
+      { error: toFriendlyError(txError, "Could not create transaction. Please try again.") },
       { status: 400 }
     );
   }

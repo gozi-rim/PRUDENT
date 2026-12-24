@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { getCurrentUserContext } from "@/lib/auth";
+import { toFriendlyError } from "@/lib/errors";
 import { createAdminClient } from "@/lib/supabase/admin";
-import { createClient } from "@/lib/supabase/server";
 
 const MAX_FILE_SIZE_BYTES = 10 * 1024 * 1024;
 const ALLOWED_EXTENSIONS = new Set([
@@ -75,13 +75,14 @@ export async function POST(request: Request) {
     });
 
   if (uploadError) {
+    console.error("Evidence upload error:", uploadError);
     return NextResponse.json(
-      { error: `Storage upload failed: ${uploadError.message}` },
+      { error: toFriendlyError(uploadError, "Could not upload file. Please try again.") },
       { status: 500 }
     );
   }
 
-  const supabase = await createClient();
+  const supabase = admin;
   const { data: evidence, error: dbError } = await supabase
     .from("evidence_files")
     .insert({
@@ -97,9 +98,10 @@ export async function POST(request: Request) {
     .single();
 
   if (dbError || !evidence) {
+    console.error("Evidence metadata error:", dbError);
     await admin.storage.from("monitoring-evidence").remove([storagePath]);
     return NextResponse.json(
-      { error: dbError?.message ?? "Failed to record evidence metadata." },
+      { error: toFriendlyError(dbError, "Could not save file details. Please try again.") },
       { status: 500 }
     );
   }

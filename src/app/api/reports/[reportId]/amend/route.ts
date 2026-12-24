@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { getCurrentUserContext } from "@/lib/auth";
-import { createClient } from "@/lib/supabase/server";
+import { toFriendlyError } from "@/lib/errors";
+import { createAdminClient } from "@/lib/supabase/admin";
 import { amendReportSchema } from "@/lib/validation";
 
 export async function POST(
@@ -28,7 +29,7 @@ export async function POST(
     );
   }
 
-  const supabase = await createClient();
+  const supabase = createAdminClient();
   const { data: parentReport } = await supabase
     .from("monitoring_reports")
     .select("*")
@@ -80,8 +81,9 @@ export async function POST(
     .single();
 
   if (error || !amended) {
+    console.error("Report amend error:", error);
     return NextResponse.json(
-      { error: error?.message ?? "Failed to record amendment." },
+      { error: toFriendlyError(error, "Could not publish amendment. Please try again.") },
       { status: 400 }
     );
   }

@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { getCurrentUserContext } from "@/lib/auth";
-import { createClient } from "@/lib/supabase/server";
+import { toFriendlyError } from "@/lib/errors";
+import { createAdminClient } from "@/lib/supabase/admin";
 import { createMilestoneSchema } from "@/lib/validation";
 
 export async function POST(
@@ -28,7 +29,7 @@ export async function POST(
     );
   }
 
-  const supabase = await createClient();
+  const supabase = createAdminClient();
   const { count } = await supabase
     .from("milestones")
     .select("id", { count: "exact", head: true })
@@ -48,8 +49,9 @@ export async function POST(
     .single();
 
   if (error || !data) {
+    console.error("Milestones POST error:", error);
     return NextResponse.json(
-      { error: error?.message ?? "Failed to create milestone." },
+      { error: toFriendlyError(error, "Could not add milestone. Please try again.") },
       { status: 400 }
     );
   }

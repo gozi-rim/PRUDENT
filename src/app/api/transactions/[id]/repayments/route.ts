@@ -1,7 +1,8 @@
 import { NextResponse } from "next/server";
 import { getCurrentUserContext } from "@/lib/auth";
 import { formatNgn } from "@/lib/metrics";
-import { createClient } from "@/lib/supabase/server";
+import { toFriendlyError } from "@/lib/errors";
+import { createAdminClient } from "@/lib/supabase/admin";
 import { createRepaymentSchema } from "@/lib/validation";
 
 export async function POST(
@@ -29,7 +30,7 @@ export async function POST(
     );
   }
 
-  const supabase = await createClient();
+  const supabase = createAdminClient();
   const { data: tx } = await supabase
     .from("transactions")
     .select("*")
@@ -77,8 +78,9 @@ export async function POST(
     .single();
 
   if (error || !repayment) {
+    console.error("Repayments POST error:", error);
     return NextResponse.json(
-      { error: error?.message ?? "Failed to record repayment." },
+      { error: toFriendlyError(error, "Could not record repayment. Please try again.") },
       { status: 400 }
     );
   }
