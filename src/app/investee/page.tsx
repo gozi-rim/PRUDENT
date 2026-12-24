@@ -20,7 +20,7 @@ export default async function InvesteeDashboardPage() {
     >
       <div className="space-y-6">
         <div>
-          <h1 className="text-xl font-semibold tracking-tight text-[#0F172A]">
+          <h1 className="text-xl font-semibold tracking-tight text-[#1E293B]">
             {context.organization.name}
           </h1>
           <p className="mt-1 text-sm text-[#475569]">
@@ -54,7 +54,7 @@ export default async function InvesteeDashboardPage() {
         </div>
 
         {/* Authorized Investor Access Card (Contractual requirement) */}
-        <section className="rounded-lg border border-[#CBD5E1] bg-[#F0F4F8] p-5">
+        <section className="rounded-lg border border-[#CBD5E1] bg-[#EDF2F7] p-5">
           <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
             <div className="flex items-start gap-3">
               <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md bg-[#0F2942] text-white">
@@ -81,7 +81,7 @@ export default async function InvesteeDashboardPage() {
                     className="inline-flex items-center gap-1.5 rounded-md border border-[#CBD5E1] bg-white px-3 py-1.5 text-xs font-medium text-[#0F2942]"
                   >
                     <ShieldCheck
-                      className="h-3.5 w-3.5 text-[#15803D]"
+                      className="h-3.5 w-3.5 text-[#1E6B45]"
                       strokeWidth={1.75}
                     />
                     {inv.name}
@@ -93,7 +93,7 @@ export default async function InvesteeDashboardPage() {
         </section>
 
         <section className="space-y-3">
-          <h2 className="text-sm font-semibold text-[#0F172A]">
+          <h2 className="text-sm font-semibold text-[#1E293B]">
             Your Transaction Records
           </h2>
           <TransactionsTable
@@ -106,10 +106,10 @@ export default async function InvesteeDashboardPage() {
           <section className="rounded-lg border border-[#E2E8F0] bg-white p-5">
             <div className="mb-4 flex items-center gap-2 border-b border-[#E2E8F0] pb-3">
               <AlertTriangle
-                className="h-4 w-4 text-[#B91C1C]"
+                className="h-4 w-4 text-[#991B1B]"
                 strokeWidth={1.75}
               />
-              <h2 className="text-sm font-semibold text-[#0F172A]">
+              <h2 className="text-sm font-semibold text-[#1E293B]">
                 Identified Risks
               </h2>
             </div>
@@ -123,10 +123,10 @@ export default async function InvesteeDashboardPage() {
                 {snapshot.openAlerts.map((alert) => (
                   <div
                     key={alert.id}
-                    className="rounded-md border border-[#FECACA] bg-[#FEF2F2]/60 p-4"
+                    className="rounded-md border border-[#E2E8F0] border-l-[3px] border-l-[#991B1B] bg-white p-4"
                   >
                     <div className="flex items-start justify-between gap-2">
-                      <p className="text-xs font-semibold text-[#0F172A]">
+                      <p className="text-xs font-semibold text-[#1E293B]">
                         {alert.title}
                       </p>
                       <AlertSeverityBadge severity={alert.severity} />
@@ -149,7 +149,7 @@ export default async function InvesteeDashboardPage() {
           </section>
 
           <section className="rounded-lg border border-[#E2E8F0] bg-white p-5">
-            <h2 className="mb-4 border-b border-[#E2E8F0] pb-3 text-sm font-semibold text-[#0F172A]">
+            <h2 className="mb-4 border-b border-[#E2E8F0] pb-3 text-sm font-semibold text-[#1E293B]">
               Mitigation Recommendations from Prudent
             </h2>
             {snapshot.recommendations.length === 0 ? (
@@ -161,9 +161,9 @@ export default async function InvesteeDashboardPage() {
                 {snapshot.recommendations.map((rec) => (
                   <div
                     key={rec.id}
-                    className="rounded-md border border-[#E2E8F0] bg-[#F8FAFC] p-4"
+                    className="rounded-md border border-[#E2E8F0] bg-[#F7F9FB] p-4"
                   >
-                    <p className="text-xs font-semibold text-[#0F172A]">
+                    <p className="text-xs font-semibold text-[#1E293B]">
                       {rec.title}
                     </p>
                     <p className="mt-1 text-xs text-[#475569]">

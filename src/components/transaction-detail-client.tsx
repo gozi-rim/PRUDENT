@@ -437,10 +437,10 @@ export function TransactionDetailClient({
             Back to Portal
           </Link>
           <div className="mt-2 flex flex-wrap items-center gap-2.5">
-            <h1 className="text-xl font-semibold tracking-tight text-[#0F172A]">
+            <h1 className="text-xl font-semibold tracking-tight text-[#1E293B]">
               {detail.investeeOrg?.name ?? "Transaction"}
             </h1>
-            <span className="rounded border border-[#CBD5E1] bg-[#F0F4F8] px-2 py-0.5 font-mono text-xs font-medium text-[#0F2942]">
+            <span className="rounded border border-[#CBD5E1] bg-[#EDF2F7] px-2 py-0.5 font-mono text-xs font-medium text-[#0F2942]">
               {transaction.reference_code}
             </span>
             <TransactionStatusBadge status={transaction.status} />
@@ -451,7 +451,7 @@ export function TransactionDetailClient({
           <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs text-[#64748B]">
             <span>
               Authorized Investor:{" "}
-              <strong className="text-[#0F172A]">
+              <strong className="text-[#1E293B]">
                 {detail.investorOrg?.name ?? "N/A"}
               </strong>
             </span>
@@ -467,7 +467,7 @@ export function TransactionDetailClient({
       </div>
 
       {userRole === "investee" ? (
-        <div className="flex items-start gap-2.5 rounded-md border border-[#CBD5E1] bg-[#F0F4F8] px-4 py-3 text-xs text-[#0F2942]">
+        <div className="flex items-start gap-2.5 rounded-md border border-[#CBD5E1] bg-[#EDF2F7] px-4 py-3 text-xs text-[#0F2942]">
           <Lock className="mt-0.5 h-4 w-4 shrink-0" strokeWidth={1.75} />
           <p>
             Read-only record maintained by Prudent Monitoring. Authorized investor{" "}
@@ -483,8 +483,8 @@ export function TransactionDetailClient({
           className={cn(
             "rounded-md border px-4 py-3 text-xs font-medium",
             banner.type === "success"
-              ? "border-[#BBF7D0] bg-[#F0FDF4] text-[#15803D]"
-              : "border-[#FECACA] bg-[#FEF2F2] text-[#B91C1C]"
+              ? "border-[#CBD5E1] border-l-[3px] border-l-[#1E6B45] bg-white text-[#1E293B]"
+              : "border-[#CBD5E1] border-l-[3px] border-l-[#991B1B] bg-white text-[#991B1B]"
           )}
         >
           {banner.text}
@@ -537,7 +537,7 @@ export function TransactionDetailClient({
                 "flex items-center gap-1.5 whitespace-nowrap border-b-2 px-3 py-2.5 text-xs font-medium transition-colors",
                 activeTab === tab.key
                   ? "border-[#0F2942] text-[#0F2942]"
-                  : "border-transparent text-[#64748B] hover:border-[#CBD5E1] hover:text-[#0F172A]"
+                  : "border-transparent text-[#64748B] hover:border-[#CBD5E1] hover:text-[#1E293B]"
               )}
             >
               {tab.label}
@@ -557,15 +557,15 @@ export function TransactionDetailClient({
           {isAdmin ? (
             <form
               onSubmit={handleSaveDraft}
-              className="space-y-4 rounded-lg border border-dashed border-[#F59E0B] bg-[#FFFBEB]/40 p-5"
+              className="space-y-4 rounded-lg border border-dashed border-[#CBD5E1] border-l-[3px] border-l-[#A16207] bg-white p-5"
             >
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2">
                   <FileClock
-                    className="h-4 w-4 text-[#B45309]"
+                    className="h-4 w-4 text-[#A16207]"
                     strokeWidth={1.75}
                   />
-                  <h2 className="text-sm font-semibold text-[#0F172A]">
+                  <h2 className="text-sm font-semibold text-[#1E293B]">
                     Record New Monitoring Exercise (Saved as Draft)
                   </h2>
                 </div>
@@ -577,7 +577,7 @@ export function TransactionDetailClient({
 
               <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                 <div>
-                  <label className="mb-1 block text-xs font-medium text-[#0F172A]">
+                  <label className="mb-1 block text-xs font-medium text-[#1E293B]">
                     Observed Procurement (MT)
                   </label>
                   <input
@@ -592,7 +592,7 @@ export function TransactionDetailClient({
                   />
                 </div>
                 <div>
-                  <label className="mb-1 block text-xs font-medium text-[#0F172A]">
+                  <label className="mb-1 block text-xs font-medium text-[#1E293B]">
                     Inspection Date
                   </label>
                   <input
@@ -606,7 +606,7 @@ export function TransactionDetailClient({
               </div>
 
               <div>
-                <label className="mb-1 block text-xs font-medium text-[#0F172A]">
+                <label className="mb-1 block text-xs font-medium text-[#1E293B]">
                   Executive Summary
                 </label>
                 <input
@@ -620,7 +620,7 @@ export function TransactionDetailClient({
               </div>
 
               <div>
-                <label className="mb-1 block text-xs font-medium text-[#0F172A]">
+                <label className="mb-1 block text-xs font-medium text-[#1E293B]">
                   Detailed Field Observations
                 </label>
                 <textarea
@@ -637,7 +637,7 @@ export function TransactionDetailClient({
                 <button
                   type="submit"
                   disabled={savingReport}
-                  className="inline-flex items-center gap-2 rounded-md bg-[#B45309] px-4 py-2 text-xs font-medium text-white hover:bg-[#92400E] active:scale-[0.98] disabled:opacity-60"
+                  className="inline-flex items-center gap-2 rounded-md border border-[#0F2942] bg-white px-4 py-2 text-xs font-medium text-[#0F2942] transition-colors hover:bg-[#EDF2F7] active:scale-[0.98] disabled:opacity-60"
                 >
                   {savingReport ? "Saving Draft..." : "Save as Draft"}
                 </button>
@@ -663,7 +663,7 @@ export function TransactionDetailClient({
                     className={cn(
                       "rounded-lg border p-5",
                       isDraft
-                        ? "border-dashed border-[#F59E0B] bg-[#FFFBEB]/60"
+                        ? "border-dashed border-[#CBD5E1] border-l-[3px] border-l-[#A16207] bg-white"
                         : "border-[#E2E8F0] bg-white"
                     )}
                   >
@@ -673,11 +673,11 @@ export function TransactionDetailClient({
                           <FileText
                             className={cn(
                               "h-4 w-4",
-                              isDraft ? "text-[#B45309]" : "text-[#0F2942]"
+                              isDraft ? "text-[#A16207]" : "text-[#0F2942]"
                             )}
                             strokeWidth={1.75}
                           />
-                          <span className="font-mono text-sm font-semibold text-[#0F172A]">
+                          <span className="font-mono text-sm font-semibold text-[#1E293B]">
                             {report.report_number}
                           </span>
                           <ReportStatusBadge status={report.status} />
@@ -696,7 +696,7 @@ export function TransactionDetailClient({
                             type="button"
                             disabled={busyId === report.id}
                             onClick={() => handlePublishReport(report.id)}
-                            className="inline-flex items-center gap-1.5 rounded-md bg-[#15803D] px-3 py-1.5 text-xs font-medium text-white hover:bg-[#166534] active:scale-[0.98] disabled:opacity-60"
+                            className="inline-flex items-center gap-1.5 rounded-md bg-[#0F2942] px-3 py-1.5 text-xs font-medium text-white hover:bg-[#1B3B5A] active:scale-[0.98] disabled:opacity-60"
                           >
                             <CheckCircle2
                               className="h-3.5 w-3.5"
@@ -712,7 +712,7 @@ export function TransactionDetailClient({
                           <button
                             type="button"
                             onClick={() => openAmendModal(report)}
-                            className="rounded-md border border-[#CBD5E1] bg-white px-3 py-1.5 text-xs font-medium text-[#0F2942] hover:bg-[#F0F4F8]"
+                            className="rounded-md border border-[#CBD5E1] bg-white px-3 py-1.5 text-xs font-medium text-[#0F2942] hover:bg-[#EDF2F7]"
                           >
                             Amend Record
                           </button>
@@ -721,13 +721,16 @@ export function TransactionDetailClient({
                     </div>
 
                     {isDraft ? (
-                      <div className="mt-3 rounded-md border border-[#FDE68A] bg-[#FEF3C7]/60 px-3 py-2 text-xs font-medium text-[#92400E]">
-                        Unverified Draft: Hidden from Investor and Investee portals and excluded from all procurement shortfall and exposure metrics.
+                      <div className="mt-3 flex items-center gap-2 rounded-md border border-[#E2E8F0] bg-[#F7F9FB] px-3 py-2 text-xs text-[#475569]">
+                        <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#A16207]" aria-hidden="true" />
+                        <span>
+                          Unverified Draft: Hidden from Investor and Investee portals and excluded from all procurement shortfall and exposure metrics.
+                        </span>
                       </div>
                     ) : null}
 
                     {report.amendment_reason ? (
-                      <div className="mt-3 rounded-md border border-[#CBD5E1] bg-[#F0F4F8] px-3 py-2 text-xs text-[#0F2942]">
+                      <div className="mt-3 rounded-md border border-[#CBD5E1] bg-[#EDF2F7] px-3 py-2 text-xs text-[#0F2942]">
                         <strong>Amendment reason:</strong>{" "}
                         {report.amendment_reason}
                       </div>
@@ -738,12 +741,12 @@ export function TransactionDetailClient({
                         <p className="text-[11px] uppercase tracking-wide text-[#64748B]">
                           Observed Volume
                         </p>
-                        <p className="mt-1 font-mono text-base font-semibold text-[#0F172A]">
+                        <p className="mt-1 font-mono text-base font-semibold text-[#1E293B]">
                           {report.observed_procurement_mt} MT
                         </p>
                       </div>
                       <div className="sm:col-span-3">
-                        <p className="text-sm font-medium text-[#0F172A]">
+                        <p className="text-sm font-medium text-[#1E293B]">
                           {report.summary}
                         </p>
                         <p className="mt-1 text-xs leading-relaxed text-[#475569]">
@@ -754,13 +757,13 @@ export function TransactionDetailClient({
 
                     <div className="mt-4 border-t border-[#E2E8F0]/80 pt-3">
                       <div className="flex flex-wrap items-center justify-between gap-2">
-                        <p className="flex items-center gap-1.5 text-xs font-semibold text-[#0F172A]">
+                        <p className="flex items-center gap-1.5 text-xs font-semibold text-[#1E293B]">
                           <Paperclip className="h-3.5 w-3.5" strokeWidth={1.75} />
                           Supporting Evidence ({attachedFiles.length})
                         </p>
 
                         {isAdmin ? (
-                          <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-md border border-[#CBD5E1] bg-white px-2.5 py-1 text-xs font-medium text-[#0F2942] hover:bg-[#F0F4F8]">
+                          <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-md border border-[#CBD5E1] bg-white px-2.5 py-1 text-xs font-medium text-[#0F2942] hover:bg-[#EDF2F7]">
                             <Upload className="h-3 w-3" strokeWidth={1.75} />
                             {busyId === `upload-${report.id}`
                               ? "Uploading..."
@@ -790,7 +793,7 @@ export function TransactionDetailClient({
                               href={`/api/evidence/${file.id}/download`}
                               target="_blank"
                               rel="noreferrer"
-                              className="inline-flex items-center gap-1.5 rounded-md border border-[#CBD5E1] bg-[#F8FAFC] px-2.5 py-1.5 text-xs font-medium text-[#0F2942] hover:bg-[#F0F4F8]"
+                              className="inline-flex items-center gap-1.5 rounded-md border border-[#CBD5E1] bg-[#F8FAFC] px-2.5 py-1.5 text-xs font-medium text-[#0F2942] hover:bg-[#EDF2F7]"
                             >
                               <Download
                                 className="h-3 w-3"
@@ -817,9 +820,9 @@ export function TransactionDetailClient({
       {activeTab === "risks" ? (
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
           <div className="space-y-4">
-            <h2 className="flex items-center gap-2 text-sm font-semibold text-[#0F172A]">
+            <h2 className="flex items-center gap-2 text-sm font-semibold text-[#1E293B]">
               <AlertTriangle
-                className="h-4 w-4 text-[#B91C1C]"
+                className="h-4 w-4 text-[#991B1B]"
                 strokeWidth={1.75}
               />
               Risk Alerts ({detail.alerts.length})
@@ -830,7 +833,7 @@ export function TransactionDetailClient({
                 onSubmit={handleCreateAlert}
                 className="space-y-3 rounded-lg border border-[#E2E8F0] bg-white p-4"
               >
-                <p className="text-xs font-semibold text-[#0F172A]">
+                <p className="text-xs font-semibold text-[#1E293B]">
                   Log Manual Risk Alert
                 </p>
                 <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
@@ -869,7 +872,7 @@ export function TransactionDetailClient({
                   <button
                     type="submit"
                     disabled={busyId === "create-alert"}
-                    className="rounded-md bg-[#B91C1C] px-3 py-1.5 text-xs font-medium text-white hover:bg-[#991B1B]"
+                    className="rounded-md border border-[#CBD5E1] bg-white px-3 py-1.5 text-xs font-medium text-[#1E293B] hover:bg-[#F1F5F9]"
                   >
                     Create Alert
                   </button>
@@ -885,10 +888,10 @@ export function TransactionDetailClient({
               detail.alerts.map((alert) => (
                 <div
                   key={alert.id}
-                  className="rounded-lg border border-[#FECACA] bg-[#FEF2F2]/50 p-4"
+                  className="rounded-lg border border-[#E2E8F0] border-l-[3px] border-l-[#991B1B] bg-white p-4"
                 >
                   <div className="flex flex-wrap items-start justify-between gap-2">
-                    <p className="text-xs font-semibold text-[#0F172A]">
+                    <p className="text-xs font-semibold text-[#1E293B]">
                       {alert.title}
                     </p>
                     <div className="flex items-center gap-1.5">
@@ -910,7 +913,7 @@ export function TransactionDetailClient({
                           onClick={() =>
                             handleUpdateAlertStatus(alert.id, "acknowledged")
                           }
-                          className="rounded border border-[#CBD5E1] bg-white px-2 py-1 text-[11px] font-medium text-[#0F2942] hover:bg-[#F0F4F8]"
+                          className="rounded border border-[#CBD5E1] bg-white px-2 py-1 text-[11px] font-medium text-[#0F2942] hover:bg-[#EDF2F7]"
                         >
                           Acknowledge
                         </button>
@@ -921,7 +924,7 @@ export function TransactionDetailClient({
                           onClick={() =>
                             handleUpdateAlertStatus(alert.id, "resolved")
                           }
-                          className="rounded border border-[#BBF7D0] bg-[#F0FDF4] px-2 py-1 text-[11px] font-medium text-[#15803D]"
+                          className="rounded border border-[#CBD5E1] bg-white px-2 py-1 text-[11px] font-medium text-[#0F2942] hover:bg-[#EDF2F7]"
                         >
                           Mark Resolved
                         </button>
@@ -934,7 +937,7 @@ export function TransactionDetailClient({
           </div>
 
           <div className="space-y-4">
-            <h2 className="flex items-center gap-2 text-sm font-semibold text-[#0F172A]">
+            <h2 className="flex items-center gap-2 text-sm font-semibold text-[#1E293B]">
               <CheckCircle2
                 className="h-4 w-4 text-[#0F2942]"
                 strokeWidth={1.75}
@@ -947,7 +950,7 @@ export function TransactionDetailClient({
                 onSubmit={handleCreateRecommendation}
                 className="space-y-3 rounded-lg border border-[#E2E8F0] bg-white p-4"
               >
-                <p className="text-xs font-semibold text-[#0F172A]">
+                <p className="text-xs font-semibold text-[#1E293B]">
                   Publish Mitigation Recommendation
                 </p>
                 <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
@@ -1015,7 +1018,7 @@ export function TransactionDetailClient({
                   className="rounded-lg border border-[#E2E8F0] bg-white p-4"
                 >
                   <div className="flex items-start justify-between gap-2">
-                    <p className="text-xs font-semibold text-[#0F172A]">
+                    <p className="text-xs font-semibold text-[#1E293B]">
                       {rec.title}
                     </p>
                     <StatusBadge
@@ -1046,12 +1049,12 @@ export function TransactionDetailClient({
               onSubmit={handleRecordRepayment}
               className="space-y-3 rounded-lg border border-[#E2E8F0] bg-white p-5"
             >
-              <h2 className="text-sm font-semibold text-[#0F172A]">
+              <h2 className="text-sm font-semibold text-[#1E293B]">
                 Record Principal Repayment
               </h2>
               <p className="text-xs text-[#64748B]">
                 Current outstanding balance:{" "}
-                <strong className="font-mono text-[#0F172A]">
+                <strong className="font-mono text-[#1E293B]">
                   {formatNgn(metrics.outstandingPrincipalNgn)}
                 </strong>
               </p>
@@ -1094,7 +1097,7 @@ export function TransactionDetailClient({
                 <button
                   type="submit"
                   disabled={busyId === "create-repayment"}
-                  className="rounded-md bg-[#15803D] px-4 py-2 text-xs font-medium text-white hover:bg-[#166534]"
+                  className="rounded-md bg-[#0F2942] px-4 py-2 text-xs font-medium text-white hover:bg-[#1B3B5A]"
                 >
                   Record Repayment
                 </button>
@@ -1132,7 +1135,7 @@ export function TransactionDetailClient({
                         <td className="whitespace-nowrap px-4 py-3 font-mono text-xs text-[#0F2942]">
                           {rep.payment_reference}
                         </td>
-                        <td className="whitespace-nowrap px-4 py-3 text-right font-mono text-xs font-semibold text-[#15803D]">
+                        <td className="whitespace-nowrap px-4 py-3 text-right tabular-nums text-xs font-semibold text-[#1E293B]">
                           {formatNgn(Number(rep.amount_ngn))}
                         </td>
                         <td className="px-4 py-3 text-xs text-[#475569]">
@@ -1156,7 +1159,7 @@ export function TransactionDetailClient({
               onSubmit={handleAddMilestone}
               className="space-y-3 rounded-lg border border-[#E2E8F0] bg-white p-4"
             >
-              <p className="text-xs font-semibold text-[#0F172A]">
+              <p className="text-xs font-semibold text-[#1E293B]">
                 Add Milestone
               </p>
               <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
@@ -1209,7 +1212,7 @@ export function TransactionDetailClient({
                 >
                   <div>
                     <div className="flex items-center gap-2">
-                      <p className="text-sm font-medium text-[#0F172A]">
+                      <p className="text-sm font-medium text-[#1E293B]">
                         {ms.title}
                       </p>
                       <MilestoneStatusBadge status={ms.status} />
@@ -1255,7 +1258,7 @@ export function TransactionDetailClient({
       {/* TAB 5: AUDIT TRAIL */}
       {activeTab === "audit" ? (
         <div className="overflow-hidden rounded-lg border border-[#E2E8F0] bg-white">
-          <div className="flex items-center gap-2 border-b border-[#E2E8F0] bg-[#F8FAFC] px-4 py-3 text-xs font-semibold text-[#0F172A]">
+          <div className="flex items-center gap-2 border-b border-[#E2E8F0] bg-[#F8FAFC] px-4 py-3 text-xs font-semibold text-[#1E293B]">
             <ClipboardList className="h-4 w-4" strokeWidth={1.75} />
             Transaction Activity &amp; Verification Log
           </div>
@@ -1315,12 +1318,12 @@ export function TransactionDetailClient({
       {/* Amend Modal */}
       {amendingReport ? (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-[#0F172A]/45 p-4"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[#1E293B]/45 p-4"
           role="dialog"
           aria-modal="true"
         >
           <div className="w-full max-w-lg rounded-lg border border-[#E2E8F0] bg-white p-6 shadow-lg">
-            <h3 className="text-base font-semibold text-[#0F172A]">
+            <h3 className="text-base font-semibold text-[#1E293B]">
               Amend Published Report ({amendingReport.report_number})
             </h3>
             <p className="mt-1 text-xs text-[#64748B]">
@@ -1329,7 +1332,7 @@ export function TransactionDetailClient({
             <form onSubmit={handleAmendSubmit} className="mt-4 space-y-3">
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="mb-1 block text-xs font-medium text-[#0F172A]">
+                  <label className="mb-1 block text-xs font-medium text-[#1E293B]">
                     Corrected Volume (MT)
                   </label>
                   <input
@@ -1343,7 +1346,7 @@ export function TransactionDetailClient({
                   />
                 </div>
                 <div>
-                  <label className="mb-1 block text-xs font-medium text-[#0F172A]">
+                  <label className="mb-1 block text-xs font-medium text-[#1E293B]">
                     Inspection Date
                   </label>
                   <input
@@ -1356,7 +1359,7 @@ export function TransactionDetailClient({
                 </div>
               </div>
               <div>
-                <label className="mb-1 block text-xs font-medium text-[#0F172A]">
+                <label className="mb-1 block text-xs font-medium text-[#1E293B]">
                   Reason for Amendment
                 </label>
                 <input
@@ -1369,7 +1372,7 @@ export function TransactionDetailClient({
                 />
               </div>
               <div>
-                <label className="mb-1 block text-xs font-medium text-[#0F172A]">
+                <label className="mb-1 block text-xs font-medium text-[#1E293B]">
                   Updated Summary
                 </label>
                 <input
@@ -1381,7 +1384,7 @@ export function TransactionDetailClient({
                 />
               </div>
               <div>
-                <label className="mb-1 block text-xs font-medium text-[#0F172A]">
+                <label className="mb-1 block text-xs font-medium text-[#1E293B]">
                   Updated Field Observations
                 </label>
                 <textarea

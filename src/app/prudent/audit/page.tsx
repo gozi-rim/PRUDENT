@@ -26,7 +26,7 @@ export default async function PrudentAuditPage() {
     >
       <div className="space-y-6">
         <div>
-          <h1 className="text-xl font-semibold tracking-tight text-[#0F172A]">
+          <h1 className="text-xl font-semibold tracking-tight text-[#1E293B]">
             Global Audit Trail
           </h1>
           <p className="mt-1 text-sm text-[#475569]">
@@ -62,7 +62,7 @@ export default async function PrudentAuditPage() {
                       <td className="whitespace-nowrap px-4 py-3 font-mono text-xs text-[#64748B]">
                         {formatTimestamp(log.created_at)}
                       </td>
-                      <td className="whitespace-nowrap px-4 py-3 text-xs font-medium capitalize text-[#0F172A]">
+                      <td className="whitespace-nowrap px-4 py-3 text-xs font-medium capitalize text-[#1E293B]">
                         {log.entity_type.replace("_", " ")}
                       </td>
                       <td className="whitespace-nowrap px-4 py-3">

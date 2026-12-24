@@ -25,7 +25,7 @@ export default async function PrudentOrganizationsPage() {
     >
       <div className="space-y-6">
         <div>
-          <h1 className="text-xl font-semibold tracking-tight text-[#0F172A]">
+          <h1 className="text-xl font-semibold tracking-tight text-[#1E293B]">
             Organizations
           </h1>
           <p className="mt-1 text-sm text-[#475569]">
@@ -49,7 +49,7 @@ export default async function PrudentOrganizationsPage() {
               <tbody className="divide-y divide-[#E2E8F0]">
                 {organizations.map((org) => (
                   <tr key={org.id} className="hover:bg-[#F8FAFC]">
-                    <td className="px-4 py-3 font-medium text-[#0F172A]">
+                    <td className="px-4 py-3 font-medium text-[#1E293B]">
                       {org.name}
                     </td>
                     <td className="px-4 py-3">

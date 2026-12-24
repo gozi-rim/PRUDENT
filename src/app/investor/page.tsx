@@ -20,7 +20,7 @@ export default async function InvestorDashboardPage() {
     >
       <div className="space-y-6">
         <div>
-          <h1 className="text-xl font-semibold tracking-tight text-[#0F172A]">
+          <h1 className="text-xl font-semibold tracking-tight text-[#1E293B]">
             {context.organization.name} Portfolio
           </h1>
           <p className="mt-1 text-sm text-[#475569]">
@@ -28,7 +28,7 @@ export default async function InvestorDashboardPage() {
           </p>
         </div>
 
-        <div className="flex items-start gap-2.5 rounded-md border border-[#BBF7D0] bg-[#F0FDF4] px-4 py-3 text-xs text-[#15803D]">
+        <div className="flex items-start gap-2.5 rounded-md border border-[#CBD5E1] bg-[#EDF2F7] px-4 py-3 text-xs text-[#1E293B]">
           <ShieldCheck
             className="mt-0.5 h-4 w-4 shrink-0"
             strokeWidth={1.75}
@@ -64,7 +64,7 @@ export default async function InvestorDashboardPage() {
         </div>
 
         <section className="space-y-3">
-          <h2 className="text-sm font-semibold text-[#0F172A]">
+          <h2 className="text-sm font-semibold text-[#1E293B]">
             Assigned Transactions
           </h2>
           <TransactionsTable
@@ -77,10 +77,10 @@ export default async function InvestorDashboardPage() {
           <section className="rounded-lg border border-[#E2E8F0] bg-white p-5">
             <div className="mb-4 flex items-center gap-2 border-b border-[#E2E8F0] pb-3">
               <AlertTriangle
-                className="h-4 w-4 text-[#B91C1C]"
+                className="h-4 w-4 text-[#991B1B]"
                 strokeWidth={1.75}
               />
-              <h2 className="text-sm font-semibold text-[#0F172A]">
+              <h2 className="text-sm font-semibold text-[#1E293B]">
                 Portfolio Risk Alerts
               </h2>
             </div>
@@ -94,11 +94,11 @@ export default async function InvestorDashboardPage() {
                 {snapshot.openAlerts.map((alert) => (
                   <div
                     key={alert.id}
-                    className="rounded-md border border-[#FECACA] bg-[#FEF2F2]/60 p-4"
+                    className="rounded-md border border-[#E2E8F0] border-l-[3px] border-l-[#991B1B] bg-white p-4"
                   >
                     <div className="flex items-start justify-between gap-2">
                       <div>
-                        <p className="text-xs font-semibold text-[#0F172A]">
+                        <p className="text-xs font-semibold text-[#1E293B]">
                           {alert.title}
                         </p>
                         <p className="text-xs text-[#475569]">
@@ -130,7 +130,7 @@ export default async function InvestorDashboardPage() {
                 className="h-4 w-4 text-[#0F2942]"
                 strokeWidth={1.75}
               />
-              <h2 className="text-sm font-semibold text-[#0F172A]">
+              <h2 className="text-sm font-semibold text-[#1E293B]">
                 Prudent Recommendations
               </h2>
             </div>
@@ -144,10 +144,10 @@ export default async function InvestorDashboardPage() {
                 {snapshot.recommendations.map((rec) => (
                   <div
                     key={rec.id}
-                    className="rounded-md border border-[#E2E8F0] bg-[#F8FAFC] p-4"
+                    className="rounded-md border border-[#E2E8F0] bg-[#F7F9FB] p-4"
                   >
                     <div className="flex items-start justify-between gap-2">
-                      <p className="text-xs font-semibold text-[#0F172A]">
+                      <p className="text-xs font-semibold text-[#1E293B]">
                         {rec.title}
                       </p>
                       <span className="rounded border border-[#CBD5E1] bg-white px-2 py-0.5 text-[11px] font-medium capitalize text-[#0F2942]">

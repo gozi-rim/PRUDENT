@@ -8,11 +8,11 @@ interface MetricCardProps {
   mono?: boolean;
 }
 
-const TONE_VALUE_CLASSES = {
-  default: "text-[#0F172A]",
-  verified: "text-[#15803D]",
-  draft: "text-[#B45309]",
-  risk: "text-[#B91C1C]",
+const DOT_CLASSES = {
+  default: "",
+  verified: "bg-[#1E6B45]",
+  draft: "bg-[#A16207]",
+  risk: "bg-[#991B1B]",
 };
 
 export function MetricCard({
@@ -29,15 +29,25 @@ export function MetricCard({
       </p>
       <p
         className={cn(
-          "mt-2 text-2xl font-semibold tracking-tight",
-          mono && "font-mono",
-          TONE_VALUE_CLASSES[tone]
+          "mt-2 text-2xl font-semibold tracking-tight text-[#1E293B]",
+          mono && "tabular-nums"
         )}
       >
         {value}
       </p>
       {sublabel ? (
-        <p className="mt-1 text-xs text-[#475569]">{sublabel}</p>
+        <p className="mt-1 flex items-center gap-1.5 text-xs text-[#64748B]">
+          {tone !== "default" ? (
+            <span
+              className={cn(
+                "h-1.5 w-1.5 shrink-0 rounded-full",
+                DOT_CLASSES[tone]
+              )}
+              aria-hidden="true"
+            />
+          ) : null}
+          <span>{sublabel}</span>
+        </p>
       ) : null}
     </div>
   );

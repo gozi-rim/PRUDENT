@@ -112,7 +112,7 @@ export function LoginForm() {
 
         <form onSubmit={handleSubmit} className="space-y-4 p-6">
           <div>
-            <h2 className="text-base font-semibold text-[#0F172A]">
+            <h2 className="text-base font-semibold text-[#1E293B]">
               Sign in to your portal
             </h2>
             <p className="mt-1 text-xs text-[#64748B]">
@@ -123,7 +123,7 @@ export function LoginForm() {
           {error ? (
             <div
               role="alert"
-              className="rounded-md border border-[#FECACA] bg-[#FEF2F2] px-3 py-2 text-xs font-medium text-[#B91C1C]"
+              className="rounded-md border border-[#E2E8F0] border-l-[3px] border-l-[#991B1B] bg-white px-3 py-2 text-xs font-medium text-[#991B1B]"
             >
               {error}
             </div>
@@ -132,7 +132,7 @@ export function LoginForm() {
           <div className="space-y-1.5">
             <label
               htmlFor="email"
-              className="block text-xs font-medium text-[#0F172A]"
+              className="block text-xs font-medium text-[#1E293B]"
             >
               Email address
             </label>
@@ -144,14 +144,14 @@ export function LoginForm() {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="name@organization.com"
-              className="w-full rounded-md border border-[#CBD5E1] bg-white px-3 py-2 text-sm text-[#0F172A] outline-none transition-colors focus:border-[#0F2942] focus:ring-2 focus:ring-[#0F2942]/15"
+              className="w-full rounded-md border border-[#CBD5E1] bg-white px-3 py-2 text-sm text-[#1E293B] outline-none transition-colors focus:border-[#0F2942] focus:ring-2 focus:ring-[#0F2942]/15"
             />
           </div>
 
           <div className="space-y-1.5">
             <label
               htmlFor="password"
-              className="block text-xs font-medium text-[#0F172A]"
+              className="block text-xs font-medium text-[#1E293B]"
             >
               Password
             </label>
@@ -163,7 +163,7 @@ export function LoginForm() {
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               placeholder="Enter password"
-              className="w-full rounded-md border border-[#CBD5E1] bg-white px-3 py-2 text-sm text-[#0F172A] outline-none transition-colors focus:border-[#0F2942] focus:ring-2 focus:ring-[#0F2942]/15"
+              className="w-full rounded-md border border-[#CBD5E1] bg-white px-3 py-2 text-sm text-[#1E293B] outline-none transition-colors focus:border-[#0F2942] focus:ring-2 focus:ring-[#0F2942]/15"
             />
           </div>
 
@@ -179,12 +179,12 @@ export function LoginForm() {
 
       <div className="rounded-lg border border-[#E2E8F0] bg-white p-5 lg:col-span-5">
         <div className="border-b border-[#E2E8F0] pb-3">
-          <h3 className="text-sm font-semibold text-[#0F172A]">
+          <h3 className="text-sm font-semibold text-[#1E293B]">
             Test Credentials (Demo Accounts)
           </h3>
           <p className="mt-0.5 text-xs text-[#64748B]">
             Select any account to fill credentials. Password:{" "}
-            <span className="font-mono font-medium text-[#0F172A]">
+            <span className="tabular-nums font-medium text-[#1E293B]">
               PrudentDemo2026!
             </span>
           </p>
@@ -199,7 +199,7 @@ export function LoginForm() {
               className="flex w-full items-center justify-between rounded-md border border-[#E2E8F0] bg-[#F8FAFC] px-3 py-2 text-left transition-colors hover:border-[#0F2942]/30 hover:bg-[#F0F4F8] active:scale-[0.99]"
             >
               <div className="min-w-0">
-                <p className="text-xs font-semibold text-[#0F172A]">
+                <p className="text-xs font-semibold text-[#1E293B]">
                   {account.label}
                 </p>
                 <p className="truncate font-mono text-[11px] text-[#64748B]">

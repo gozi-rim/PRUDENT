@@ -166,7 +166,7 @@ export function PortalShell({
   );
 
   return (
-    <div className="min-h-screen bg-[#F8FAFC]">
+    <div className="min-h-screen bg-[#F7F9FB]">
       {/* Desktop sidebar */}
       <aside className="fixed inset-y-0 left-0 z-30 hidden w-60 lg:block">
         {sidebarContent}
@@ -176,7 +176,7 @@ export function PortalShell({
       {mobileOpen ? (
         <div className="fixed inset-0 z-40 flex lg:hidden">
           <div
-            className="fixed inset-0 bg-[#0F172A]/40"
+            className="fixed inset-0 bg-[#1E293B]/40"
             onClick={() => setMobileOpen(false)}
           />
           <aside className="relative z-50 w-64 max-w-[80vw] shadow-lg">

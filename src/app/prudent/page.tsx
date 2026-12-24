@@ -34,7 +34,7 @@ export default async function PrudentDashboardPage() {
       <div className="space-y-6">
         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
           <div>
-            <h1 className="text-xl font-semibold tracking-tight text-[#0F172A]">
+            <h1 className="text-xl font-semibold tracking-tight text-[#1E293B]">
               Management Overview
             </h1>
             <p className="mt-1 text-sm text-[#475569]">
@@ -77,7 +77,7 @@ export default async function PrudentDashboardPage() {
 
         <section className="space-y-3">
           <div className="flex items-center justify-between">
-            <h2 className="text-sm font-semibold text-[#0F172A]">
+            <h2 className="text-sm font-semibold text-[#1E293B]">
               Monitored Transactions
             </h2>
             <span className="text-xs text-[#64748B]">
@@ -92,10 +92,10 @@ export default async function PrudentDashboardPage() {
             <div className="mb-4 flex items-center justify-between border-b border-[#E2E8F0] pb-3">
               <div className="flex items-center gap-2">
                 <FileClock
-                  className="h-4 w-4 text-[#B45309]"
+                  className="h-4 w-4 text-[#A16207]"
                   strokeWidth={1.75}
                 />
-                <h2 className="text-sm font-semibold text-[#0F172A]">
+                <h2 className="text-sm font-semibold text-[#1E293B]">
                   Pending Draft Monitoring Reports
                 </h2>
               </div>
@@ -113,11 +113,11 @@ export default async function PrudentDashboardPage() {
                 {snapshot.draftReports.map((draft) => (
                   <div
                     key={draft.id}
-                    className="rounded-md border border-dashed border-[#F59E0B] bg-[#FFFBEB]/60 p-4"
+                    className="rounded-md border border-dashed border-[#CBD5E1] border-l-[3px] border-l-[#A16207] bg-white p-4"
                   >
                     <div className="flex items-start justify-between gap-2">
                       <div>
-                        <p className="font-mono text-xs font-semibold text-[#0F172A]">
+                        <p className="tabular-nums text-xs font-semibold text-[#1E293B]">
                           {draft.report_number}
                         </p>
                         <p className="text-xs text-[#475569]">
@@ -128,7 +128,7 @@ export default async function PrudentDashboardPage() {
                     </div>
                     <p className="mt-2 text-xs text-[#475569]">{draft.summary}</p>
                     <div className="mt-3 flex items-center justify-between text-xs">
-                      <span className="font-mono text-[#B45309]">
+                      <span className="tabular-nums text-[#64748B]">
                         Observed: {draft.observed_procurement_mt} MT |{" "}
                         {formatShortDate(draft.inspection_date)}
                       </span>
@@ -149,10 +149,10 @@ export default async function PrudentDashboardPage() {
             <div className="mb-4 flex items-center justify-between border-b border-[#E2E8F0] pb-3">
               <div className="flex items-center gap-2">
                 <AlertTriangle
-                  className="h-4 w-4 text-[#B91C1C]"
+                  className="h-4 w-4 text-[#991B1B]"
                   strokeWidth={1.75}
                 />
-                <h2 className="text-sm font-semibold text-[#0F172A]">
+                <h2 className="text-sm font-semibold text-[#1E293B]">
                   Open Risk Alerts
                 </h2>
               </div>
@@ -170,11 +170,11 @@ export default async function PrudentDashboardPage() {
                 {snapshot.openAlerts.map((alert) => (
                   <div
                     key={alert.id}
-                    className="rounded-md border border-[#FECACA] bg-[#FEF2F2]/60 p-4"
+                    className="rounded-md border border-[#E2E8F0] border-l-[3px] border-l-[#991B1B] bg-white p-4"
                   >
                     <div className="flex items-start justify-between gap-2">
                       <div>
-                        <p className="text-xs font-semibold text-[#0F172A]">
+                        <p className="text-xs font-semibold text-[#1E293B]">
                           {alert.title}
                         </p>
                         <p className="text-xs text-[#475569]">

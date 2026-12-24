@@ -25,7 +25,7 @@ export function TransactionsTable({
     <div className="overflow-hidden rounded-lg border border-[#E2E8F0] bg-white">
       <div className="overflow-x-auto">
         <table className="min-w-full divide-y divide-[#E2E8F0] text-left text-sm">
-          <thead className="bg-[#F8FAFC] text-xs font-medium uppercase tracking-wide text-[#64748B]">
+          <thead className="bg-[#F7F9FB] text-xs font-medium uppercase tracking-wide text-[#64748B]">
             <tr>
               <th className="px-4 py-3">Reference</th>
               <th className="px-4 py-3">Investee</th>
@@ -47,32 +47,32 @@ export function TransactionsTable({
               return (
                 <tr
                   key={transaction.id}
-                  className="transition-colors hover:bg-[#F8FAFC]"
+                  className="transition-colors hover:bg-[#F7F9FB]"
                 >
-                  <td className="whitespace-nowrap px-4 py-3.5 font-mono text-xs font-medium text-[#0F2942]">
+                  <td className="whitespace-nowrap px-4 py-3.5 tabular-nums text-xs font-medium text-[#0F2942]">
                     {transaction.reference_code}
                   </td>
-                  <td className="whitespace-nowrap px-4 py-3.5 font-medium text-[#0F172A]">
+                  <td className="whitespace-nowrap px-4 py-3.5 font-medium text-[#1E293B]">
                     {row.investeeOrgName}
                   </td>
                   <td className="whitespace-nowrap px-4 py-3.5 text-[#475569]">
                     {row.investorOrgName}
                   </td>
-                  <td className="whitespace-nowrap px-4 py-3.5 text-[#0F172A]">
+                  <td className="whitespace-nowrap px-4 py-3.5 text-[#1E293B]">
                     {transaction.commodity_name}
                   </td>
-                  <td className="whitespace-nowrap px-4 py-3.5 text-right font-mono text-xs text-[#0F172A]">
+                  <td className="whitespace-nowrap px-4 py-3.5 text-right tabular-nums text-xs text-[#475569]">
                     {formatNgn(metrics.capitalDeployedNgn)}
                   </td>
-                  <td className="whitespace-nowrap px-4 py-3.5 text-right font-mono text-xs text-[#15803D]">
+                  <td className="whitespace-nowrap px-4 py-3.5 text-right tabular-nums text-xs text-[#475569]">
                     {formatNgn(metrics.principalRepaidNgn)}
                   </td>
-                  <td className="whitespace-nowrap px-4 py-3.5 text-right font-mono text-xs font-semibold text-[#0F172A]">
+                  <td className="whitespace-nowrap px-4 py-3.5 text-right tabular-nums text-xs font-semibold text-[#1E293B]">
                     {formatNgn(metrics.outstandingPrincipalNgn)}
                   </td>
                   <td className="min-w-[160px] px-4 py-3.5">
                     <div className="flex items-center justify-between text-xs">
-                      <span className="font-mono text-[#0F172A]">
+                      <span className="tabular-nums text-[#1E293B]">
                         {metrics.verifiedActualProcurementMt} /{" "}
                         {metrics.expectedProcurementMt} MT
                       </span>
@@ -80,8 +80,8 @@ export function TransactionsTable({
                         <span
                           className={
                             isShortfall
-                              ? "font-mono font-semibold text-[#B91C1C]"
-                              : "font-mono text-[#64748B]"
+                              ? "tabular-nums font-medium text-[#991B1B]"
+                              : "tabular-nums text-[#64748B]"
                           }
                         >
                           -{metrics.shortfallPct}%
@@ -92,7 +92,7 @@ export function TransactionsTable({
                       <div
                         className={
                           isShortfall
-                            ? "h-full rounded-full bg-[#B91C1C]"
+                            ? "h-full rounded-full bg-[#991B1B]"
                             : "h-full rounded-full bg-[#0F2942]"
                         }
                         style={{
@@ -107,7 +107,7 @@ export function TransactionsTable({
                   <td className="whitespace-nowrap px-4 py-3.5 text-right">
                     <Link
                       href={`/transactions/${transaction.id}`}
-                      className="inline-flex items-center gap-1 rounded-md border border-[#E2E8F0] bg-white px-2.5 py-1 text-xs font-medium text-[#0F2942] transition-colors hover:bg-[#F0F4F8]"
+                      className="inline-flex items-center gap-1 rounded-md border border-[#CBD5E1] bg-white px-2.5 py-1 text-xs font-medium text-[#0F2942] transition-colors hover:bg-[#EDF2F7]"
                     >
                       Open
                       <ArrowRight className="h-3 w-3" strokeWidth={1.75} />

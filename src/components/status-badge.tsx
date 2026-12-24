@@ -13,23 +13,29 @@ interface BadgeProps {
   className?: string;
 }
 
-const VARIANT_CLASSES: Record<BadgeProps["variant"], string> = {
-  verified: "border-[#BBF7D0] bg-[#F0FDF4] text-[#15803D]",
-  draft: "border-[#FDE68A] bg-[#FFFBEB] text-[#B45309]",
-  risk: "border-[#FECACA] bg-[#FEF2F2] text-[#B91C1C]",
-  navy: "border-[#CBD5E1] bg-[#F0F4F8] text-[#0F2942]",
-  neutral: "border-[#CBD5E1] bg-[#F1F5F9] text-[#475569]",
+const DOT_CLASSES: Record<BadgeProps["variant"], string> = {
+  verified: "bg-[#1E6B45]",
+  draft: "bg-[#A16207]",
+  risk: "bg-[#991B1B]",
+  navy: "bg-[#0F2942]",
+  neutral: "bg-[#94A3B8]",
 };
 
 export function StatusBadge({ children, variant, className }: BadgeProps) {
   return (
     <span
       className={cn(
-        "inline-flex items-center whitespace-nowrap rounded-md border px-2 py-0.5 text-xs font-medium",
-        VARIANT_CLASSES[variant],
+        "inline-flex items-center gap-1.5 whitespace-nowrap rounded-md border bg-[#F8FAFC] px-2 py-0.5 text-xs font-medium text-[#334155]",
+        variant === "draft"
+          ? "border-dashed border-[#CBD5E1]"
+          : "border-[#E2E8F0]",
         className
       )}
     >
+      <span
+        className={cn("h-1.5 w-1.5 shrink-0 rounded-full", DOT_CLASSES[variant])}
+        aria-hidden="true"
+      />
       {children}
     </span>
   );
@@ -53,7 +59,7 @@ export function ReportStatusBadge({
 }) {
   if (status === "draft") {
     return (
-      <StatusBadge variant="draft" className="border-dashed font-semibold">
+      <StatusBadge variant="draft" className="font-semibold">
         Draft (Unverified)
       </StatusBadge>
     );

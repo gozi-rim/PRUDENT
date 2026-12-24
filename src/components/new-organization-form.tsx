@@ -54,7 +54,7 @@ export function NewOrganizationForm() {
       className="space-y-4 rounded-lg border border-[#E2E8F0] bg-white p-5"
     >
       <div>
-        <h2 className="text-sm font-semibold text-[#0F172A]">
+        <h2 className="text-sm font-semibold text-[#1E293B]">
           Register Organization
         </h2>
         <p className="mt-0.5 text-xs text-[#64748B]">
@@ -63,12 +63,12 @@ export function NewOrganizationForm() {
       </div>
 
       {error ? (
-        <div className="rounded-md border border-[#FECACA] bg-[#FEF2F2] px-3 py-2 text-xs text-[#B91C1C]">
+        <div className="rounded-md border border-[#E2E8F0] border-l-[3px] border-l-[#991B1B] bg-white px-3 py-2 text-xs text-[#991B1B]">
           {error}
         </div>
       ) : null}
       {success ? (
-        <div className="rounded-md border border-[#BBF7D0] bg-[#F0FDF4] px-3 py-2 text-xs text-[#15803D]">
+        <div className="rounded-md border border-[#E2E8F0] border-l-[3px] border-l-[#1E6B45] bg-white px-3 py-2 text-xs text-[#1E6B45]">
           {success}
         </div>
       ) : null}

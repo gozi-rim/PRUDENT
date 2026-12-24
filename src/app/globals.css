@@ -1,75 +1,55 @@
 @import "tailwindcss";
 
 :root {
-  /* Primary Accent: Option A (Deep Institutional Navy) */
-  --brand-primary: #0F2942;
-  --brand-primary-hover: #1B3B5A;
-  --brand-tint: #F0F4F8;
+  /* Deep Institutional Navy Scale */
+  --navy-900: #0F2942;
+  --navy-800: #1B3B5A;
+  --navy-700: #2A4E70;
+  --navy-100: #EDF2F7;
+  --navy-50: #F7F9FB;
 
-  /* Neutral Foundation */
-  --bg-canvas: #F8FAFC;
+  /* Ink Scale (no pure black) */
+  --ink-primary: #1E293B;
+  --ink-secondary: #475569;
+  --ink-muted: #64748B;
+
+  /* Surfaces & Borders */
+  --bg-canvas: #F7F9FB;
   --bg-surface: #FFFFFF;
   --border-subtle: #E2E8F0;
-  --text-primary: #0F172A;
-  --text-secondary: #475569;
-  --text-muted: #64748B;
+  --border-strong: #CBD5E1;
 
-  /* Semantic Status Tokens */
-  --status-verified-text: #15803D;
-  --status-verified-bg: #F0FDF4;
-  --status-verified-border: #BBF7D0;
-
-  --status-draft-text: #B45309;
-  --status-draft-bg: #FFFBEB;
-  --status-draft-border: #FDE68A;
-
-  --status-risk-text: #B91C1C;
-  --status-risk-bg: #FEF2F2;
-  --status-risk-border: #FECACA;
-
-  --status-reference-text: #475569;
-  --status-reference-bg: #F1F5F9;
-  --status-reference-border: #CBD5E1;
+  /* Restrained Semantic Accents (dots and thin accent bars only) */
+  --semantic-verified: #1E6B45;
+  --semantic-draft: #A16207;
+  --semantic-risk: #991B1B;
 }
 
 @theme inline {
-  --color-brand-primary: var(--brand-primary);
-  --color-brand-primary-hover: var(--brand-primary-hover);
-  --color-brand-tint: var(--brand-tint);
+  --color-brand-primary: var(--navy-900);
+  --color-brand-primary-hover: var(--navy-800);
+  --color-brand-tint: var(--navy-100);
 
   --color-canvas: var(--bg-canvas);
   --color-surface: var(--bg-surface);
   --color-border-subtle: var(--border-subtle);
-  --color-ink-primary: var(--text-primary);
-  --color-ink-secondary: var(--text-secondary);
-  --color-ink-muted: var(--text-muted);
-
-  --color-verified-text: var(--status-verified-text);
-  --color-verified-bg: var(--status-verified-bg);
-  --color-verified-border: var(--status-verified-border);
-
-  --color-draft-text: var(--status-draft-text);
-  --color-draft-bg: var(--status-draft-bg);
-  --color-draft-border: var(--status-draft-border);
-
-  --color-risk-text: var(--status-risk-text);
-  --color-risk-bg: var(--status-risk-bg);
-  --color-risk-border: var(--status-risk-border);
-
-  --color-reference-text: var(--status-reference-text);
-  --color-reference-bg: var(--status-reference-bg);
-  --color-reference-border: var(--status-reference-border);
+  --color-border-strong: var(--border-strong);
+  --color-ink-primary: var(--ink-primary);
+  --color-ink-secondary: var(--ink-secondary);
+  --color-ink-muted: var(--ink-muted);
 
   --font-sans: var(--font-jakarta), system-ui, -apple-system, sans-serif;
-  --font-mono: var(--font-jetbrains), ui-monospace, SFMono-Regular, monospace;
+  --font-mono: var(--font-jakarta), system-ui, -apple-system, sans-serif;
 }
 
 body {
   background-color: var(--bg-canvas);
-  color: var(--text-primary);
+  color: var(--ink-primary);
   font-family: var(--font-sans);
 }
 
-.font-mono {
+.font-mono,
+.tabular-nums {
+  font-family: var(--font-sans);
   font-variant-numeric: tabular-nums;
 }

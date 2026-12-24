@@ -21,10 +21,10 @@ export default async function TransactionDetailPage(props: {
         organizationName={context.organization.name}
       >
         <div className="mx-auto max-w-lg rounded-lg border border-[#E2E8F0] bg-white p-8 text-center">
-          <div className="mx-auto flex h-10 w-10 items-center justify-center rounded-full bg-[#FEF2F2] text-[#B91C1C]">
+          <div className="mx-auto flex h-10 w-10 items-center justify-center rounded-full bg-[#EDF2F7] text-[#991B1B]">
             <ShieldAlert className="h-5 w-5" strokeWidth={1.75} />
           </div>
-          <h1 className="mt-4 text-base font-semibold text-[#0F172A]">
+          <h1 className="mt-4 text-base font-semibold text-[#1E293B]">
             Transaction Not Found or Access Restricted
           </h1>
           <p className="mt-2 text-sm text-[#475569]">
