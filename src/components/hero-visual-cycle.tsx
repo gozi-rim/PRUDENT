@@ -7,17 +7,14 @@ const SLIDES = [
   {
     src: "/hero/agriculture-commodities.svg",
     alt: "Minimalist architectural visual of grain silos and stacked export commodity sacks on a weighbridge scale",
-    caption: "Agricultural Procurement & Grain Aggregation",
   },
   {
     src: "/hero/trade-logistics.svg",
     alt: "Minimalist architectural visual of export shipping containers and a port gantry crane",
-    caption: "Export Logistics & Warehouse Staging",
   },
   {
     src: "/hero/minerals-assay.svg",
     alt: "Minimalist architectural visual of lithium mineral ore beside a precision laboratory balance scale",
-    caption: "Solid Minerals Assay & Verification",
   },
 ] as const;
 
@@ -39,11 +36,9 @@ export function HeroVisualCycle() {
     return () => window.clearInterval(timer);
   }, []);
 
-  const current = SLIDES[activeIndex];
-
   return (
-    <div className="flex flex-col items-center">
-      <div className="relative aspect-[4/3] w-full max-w-lg">
+    <div className="flex items-center justify-center">
+      <div className="relative aspect-[4/3] w-full max-w-xl">
         {SLIDES.map((slide, idx) => (
           <img
             key={slide.src}
@@ -57,38 +52,6 @@ export function HeroVisualCycle() {
             )}
           />
         ))}
-      </div>
-
-      <div className="mt-3 flex flex-col items-center gap-2.5">
-        <p
-          key={current.caption}
-          className="animate-fade-up text-xs font-medium tracking-tight text-[#475569]"
-        >
-          {current.caption}
-        </p>
-
-        <div
-          className="flex items-center gap-2"
-          role="tablist"
-          aria-label="Monitoring sector visuals"
-        >
-          {SLIDES.map((slide, idx) => (
-            <button
-              key={slide.src}
-              type="button"
-              role="tab"
-              aria-selected={idx === activeIndex}
-              aria-label={`Show ${slide.caption}`}
-              onClick={() => setActiveIndex(idx)}
-              className={cn(
-                "h-0.5 w-8 rounded-full transition-colors duration-200",
-                idx === activeIndex
-                  ? "bg-[#0F2942]"
-                  : "bg-[#CBD5E1] hover:bg-[#94A3B8]"
-              )}
-            />
-          ))}
-        </div>
       </div>
     </div>
   );
