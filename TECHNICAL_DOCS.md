@@ -7,7 +7,7 @@
 
 ### Stack
 - **Application Framework:** Next.js 15 (App Router) with React 19 and TypeScript (strict mode). Chosen for fast full-stack iteration, server-rendered portals, typed API route handlers, and direct deployment on Vercel.
-- **Styling, Brand Assets & UI:** Tailwind CSS v4, `Plus Jakarta Sans` with `tabular-nums` for aligned numeric readability, restrained Deep Institutional Navy palette (`#0F2942`), custom geometric SVG brand logo (`src/components/brand-logo.tsx`) and matching favicon (`src/app/icon.svg`), custom transparent architectural SVG hero visuals (`public/hero/`), and minimal CSS motion utilities respecting `prefers-reduced-motion`.
+- **Styling, Brand Assets & UI:** Tailwind CSS v4, `Plus Jakarta Sans` with `tabular-nums` for aligned numeric readability, Lucide React icons with uniform stroke weight, a restrained Deep Institutional Navy palette (`#0F2942`), custom geometric SVG brand logo (`src/components/brand-logo.tsx`) and matching favicon (`src/app/icon.svg`), custom transparent architectural SVG hero visuals (`public/hero/`), and minimal CSS motion utilities respecting `prefers-reduced-motion`.
 - **Database, Authentication & Storage:** Supabase (PostgreSQL 15+, Supabase Auth, Row-Level Security, and a private `monitoring-evidence` Storage bucket).
 - **Validation, Charts & Testing:** Zod for server-side input validation, Recharts for historical commodity price charts, and Vitest for unit tests.
 
@@ -50,9 +50,9 @@ Development used Antigravity as an interactive engineering assistant for plannin
 
 - **Architecture & Research:** Compared free commodity and FX endpoints, structured the 12-table PostgreSQL schema with RLS helper functions, and designed the institutional color palette and typographic hierarchy.
 - **Implementation:** Scaffolded the Next.js App Router portals, Zod validation schemas, API route handlers for the 8-step workflow, self-service Investor/Investee signup (`POST /api/auth/signup`), market data caching layer, Recharts visualization, and centralized plain-English error translator (`src/lib/errors.ts`).
-- **Verification & Refinement:** Generated Vitest unit tests, the idempotent seed script, live RLS and market verification scripts, and ran a live signup smoke test against Vercel. Iterated extensively on visual design feedback: replaced monospace dotted-zero digits with `Plus Jakarta Sans` `tabular-nums`, removed harsh black and bright accent button colors, created a custom geometric SVG logo and favicon, removed generic forward arrows and market badge clutter, built transparent cycling editorial hero visuals, and added minimal transitions.
+- **Verification & Refinement:** Generated Vitest unit tests, the idempotent seed script, live RLS (`scripts/verify-rls.ts`) and market (`scripts/verify-market.ts`) verification scripts, and ran a live signup smoke test against Vercel. Iterated on visual design feedback: replaced monospace dotted-zero digits with `Plus Jakarta Sans` `tabular-nums`, removed harsh black and bright accent button colors, created a custom geometric SVG logo and favicon, removed generic forward arrows and market badge clutter, built transparent cycling editorial hero visuals, and added minimal transitions.
 
-All architectural decisions, live database setup, security checks, and visual standards were reviewed and directed by the candidate throughout each phase.
+I reviewed and directed all architectural decisions, live database setup, security checks, and visual standards throughout each phase.
 
 ---
 
@@ -76,7 +76,7 @@ Total active working time: **9.0 hours** (within the expected 8 to 12 hour asses
 ## 5. Key Technical Decisions and Trade-Offs
 
 1. **Supabase RLS + Server Admin Write Path:**
-   - Enforcing RLS on all reads ensures cross-tenant isolation and draft hiding cannot be bypassed by URL tampering or API queries. Performing admin-only mutations and self-service signup provisioning through the server admin client (after strict validation and role checks) avoids subtle SSR cookie/JWT forwarding failures while preserving strict RLS enforcement for all direct client access.
+   - Enforcing RLS on all reads ensures cross-tenant isolation and draft hiding cannot be bypassed by URL tampering or API queries. Performing admin-only mutations and self-service signup provisioning through the server admin client (after strict validation and role checks) avoids subtle SSR cookie/JWT forwarding failures on writes while preserving strict RLS enforcement for all direct client access.
 2. **Undocumented Yahoo Finance Primary + Official FRED Fallback:**
    - Free exchange-grade agricultural APIs with API keys often have tight limits or paid gates for futures. Pairing Yahoo Finance (`ZS=F`) for daily granularity with FRED (`PSOYBUSDM`) CSV as an automatic fallback and PostgreSQL caching gives both fresh daily data and resilient uptime without key friction.
 3. **Explicit Simulated Reference Data for Sesame and Lithium:**
