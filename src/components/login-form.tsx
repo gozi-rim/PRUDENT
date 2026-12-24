@@ -221,8 +221,9 @@ export function LoginForm({ initialMode = "signin" }: LoginFormProps) {
 
       {mode === "signin" ? (
         <form
+          key="signin"
           onSubmit={handleSignIn}
-          className="space-y-4 rounded-lg border border-[#E2E8F0] bg-white p-6"
+          className="animate-fade-up space-y-4 rounded-lg border border-[#E2E8F0] bg-white p-6"
         >
           <div className="space-y-1.5">
             <label
@@ -272,8 +273,9 @@ export function LoginForm({ initialMode = "signin" }: LoginFormProps) {
         </form>
       ) : (
         <form
+          key="signup"
           onSubmit={handleSignUp}
-          className="space-y-4 rounded-lg border border-[#E2E8F0] bg-white p-6"
+          className="animate-fade-up space-y-4 rounded-lg border border-[#E2E8F0] bg-white p-6"
         >
           <div className="space-y-1.5">
             <label
@@ -403,7 +405,7 @@ export function LoginForm({ initialMode = "signin" }: LoginFormProps) {
         </button>
 
         {showDemos ? (
-          <div className="space-y-2 border-t border-[#E2E8F0] p-3">
+          <div className="animate-fade-up space-y-2 border-t border-[#E2E8F0] p-3">
             <p className="px-1 text-[11px] text-[#64748B]">
               Password:{" "}
               <span className="font-medium tabular-nums text-[#1E293B]">

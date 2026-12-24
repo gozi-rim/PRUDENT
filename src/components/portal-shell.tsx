@@ -13,6 +13,7 @@ import {
   PanelLeftOpen,
   X,
 } from "lucide-react";
+import { BrandLogo } from "@/components/brand-logo";
 import { cn } from "@/lib/utils";
 import type { UserRole } from "@/types/database";
 
@@ -96,15 +97,18 @@ export function PortalShell({
         <div className="flex items-center justify-between border-b border-white/10 px-5 py-5">
           <Link
             href={navItems[0]?.href ?? "/"}
-            className="block"
+            className="flex items-center gap-2.5"
             onClick={() => setMobileOpen(false)}
           >
-            <p className="text-sm font-semibold leading-tight tracking-tight text-white">
-              Prudent Monitoring
-            </p>
-            <p className="mt-0.5 text-[11px] text-slate-300">
-              {roleLabel(role)}
-            </p>
+            <BrandLogo variant="dark" size="sm" />
+            <div>
+              <p className="text-sm font-semibold leading-tight tracking-tight text-white">
+                Prudent Monitoring
+              </p>
+              <p className="mt-0.5 text-[11px] text-slate-300">
+                {roleLabel(role)}
+              </p>
+            </div>
           </Link>
           <button
             type="button"

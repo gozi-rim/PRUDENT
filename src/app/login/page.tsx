@@ -1,7 +1,8 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { ArrowLeft, ShieldCheck } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
 import { getCurrentUserContext, getPortalPathForRole } from "@/lib/auth";
+import { BrandLogo } from "@/components/brand-logo";
 import { LoginForm } from "@/components/login-form";
 
 export default async function LoginPage(props: {
@@ -20,9 +21,7 @@ export default async function LoginPage(props: {
       {/* Left Brand Panel */}
       <aside className="hidden flex-col justify-between bg-[#0F2942] p-10 text-white lg:col-span-5 lg:flex xl:p-14">
         <Link href="/" className="inline-flex items-center gap-2.5">
-          <div className="flex h-9 w-9 items-center justify-center rounded-md bg-white/10">
-            <ShieldCheck className="h-5 w-5 text-white" strokeWidth={1.75} />
-          </div>
+          <BrandLogo variant="dark" />
           <div>
             <p className="text-sm font-semibold tracking-tight">
               Prudent Monitoring
@@ -90,9 +89,7 @@ export default async function LoginPage(props: {
             Back to Home
           </Link>
           <div className="flex items-center gap-2 lg:hidden">
-            <div className="flex h-7 w-7 items-center justify-center rounded-md bg-[#0F2942] text-white">
-              <ShieldCheck className="h-4 w-4" strokeWidth={1.75} />
-            </div>
+            <BrandLogo variant="light" size="sm" />
             <span className="text-xs font-semibold text-[#1E293B]">
               Prudent Monitoring
             </span>

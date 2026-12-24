@@ -126,12 +126,12 @@ export function NewTransactionModal({
 
       {open ? (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-[#1E293B]/45 p-4"
+          className="animate-backdrop-in fixed inset-0 z-50 flex items-center justify-center bg-[#1E293B]/45 p-4"
           role="dialog"
           aria-modal="true"
           aria-labelledby="new-tx-title"
         >
-          <div className="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-lg border border-[#E2E8F0] bg-white shadow-lg">
+          <div className="animate-modal-in max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-lg border border-[#E2E8F0] bg-white shadow-lg">
             <div className="sticky top-0 z-10 flex items-center justify-between border-b border-[#E2E8F0] bg-white px-6 py-4">
               <div>
                 <h2

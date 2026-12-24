@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
 import { formatNgn } from "@/lib/metrics";
 import { TransactionStatusBadge } from "@/components/status-badge";
 import type { TransactionRowData } from "@/lib/data";
@@ -107,10 +106,9 @@ export function TransactionsTable({
                   <td className="whitespace-nowrap px-4 py-3.5 text-right">
                     <Link
                       href={`/transactions/${transaction.id}`}
-                      className="inline-flex items-center gap-1 rounded-md border border-[#CBD5E1] bg-white px-2.5 py-1 text-xs font-medium text-[#0F2942] transition-colors hover:bg-[#EDF2F7]"
+                      className="inline-flex items-center rounded-md border border-[#CBD5E1] bg-white px-3 py-1 text-xs font-medium text-[#0F2942] transition-colors duration-150 hover:bg-[#EDF2F7]"
                     >
                       Open
-                      <ArrowRight className="h-3 w-3" strokeWidth={1.75} />
                     </Link>
                   </td>
                 </tr>

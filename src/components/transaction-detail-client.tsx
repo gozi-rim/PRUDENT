@@ -558,7 +558,7 @@ export function TransactionDetailClient({
 
       {/* TAB 1: MONITORING & EVIDENCE */}
       {activeTab === "monitoring" ? (
-        <div className="space-y-6">
+        <div key="monitoring" className="animate-fade-up space-y-6">
           {isAdmin ? (
             <form
               onSubmit={handleSaveDraft}
@@ -820,7 +820,7 @@ export function TransactionDetailClient({
 
       {/* TAB 2: RISKS & RECOMMENDATIONS */}
       {activeTab === "risks" ? (
-        <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+        <div key="risks" className="animate-fade-up grid grid-cols-1 gap-6 lg:grid-cols-2">
           <div className="space-y-4">
             <h2 className="flex items-center gap-2 text-sm font-semibold text-[#1E293B]">
               <AlertTriangle
@@ -1045,7 +1045,7 @@ export function TransactionDetailClient({
 
       {/* TAB 3: REPAYMENTS */}
       {activeTab === "repayments" ? (
-        <div className="space-y-5">
+        <div key="repayments" className="animate-fade-up space-y-5">
           {isAdmin && metrics.outstandingPrincipalNgn > 0 ? (
             <form
               onSubmit={handleRecordRepayment}
@@ -1155,7 +1155,7 @@ export function TransactionDetailClient({
 
       {/* TAB 4: MILESTONES */}
       {activeTab === "milestones" ? (
-        <div className="space-y-5">
+        <div key="milestones" className="animate-fade-up space-y-5">
           {isAdmin ? (
             <form
               onSubmit={handleAddMilestone}
@@ -1259,7 +1259,7 @@ export function TransactionDetailClient({
 
       {/* TAB 5: MARKET INTELLIGENCE */}
       {activeTab === "market" ? (
-        <div className="space-y-5">
+        <div key="market" className="animate-fade-up space-y-5">
           {!detail.marketPrice || !marketExposure ? (
             <div className="rounded-lg border border-[#E2E8F0] bg-white p-8 text-center text-sm text-[#64748B]">
               No market price benchmark is configured for {transaction.commodity_name} yet.
@@ -1269,27 +1269,19 @@ export function TransactionDetailClient({
               <div className="rounded-lg border border-[#E2E8F0] bg-white p-5">
                 <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-start">
                   <div>
-                    <div className="flex flex-wrap items-center gap-2">
+                    <div className="flex flex-wrap items-center gap-2.5">
                       <h2 className="text-sm font-semibold text-[#1E293B]">
                         {detail.marketPrice.commodity_name} Benchmark Price
                       </h2>
-                      <StatusBadge
-                        variant={
-                          detail.marketPrice.is_simulated ? "neutral" : "verified"
-                        }
-                      >
-                        {detail.marketPrice.is_simulated
-                          ? "Simulated / Reference Data"
-                          : "Live Market Data"}
-                      </StatusBadge>
+                      {detail.marketPrice.is_simulated ? (
+                        <span className="text-[11px] font-medium text-[#64748B]">
+                          Simulated benchmark
+                        </span>
+                      ) : null}
                     </div>
-                    <p className="mt-1 text-xs text-[#64748B]">
-                      Source: {detail.marketPrice.source_name} | Unit:{" "}
-                      {detail.marketPrice.unit}
-                    </p>
-                    <p className="mt-0.5 tabular-nums text-xs text-[#64748B]">
-                      Last updated: {formatTimestamp(detail.marketPrice.fetched_at)}{" "}
-                      | FX: 1 USD = {formatNgn(Number(detail.marketPrice.fx_rate_usd_ngn))}
+                    <p className="mt-1 tabular-nums text-xs text-[#64748B]">
+                      {detail.marketPrice.unit} | 1 USD ={" "}
+                      {formatNgn(Number(detail.marketPrice.fx_rate_usd_ngn))}
                     </p>
                   </div>
                   <div className="text-left sm:text-right">
@@ -1375,7 +1367,7 @@ export function TransactionDetailClient({
 
       {/* TAB 6: AUDIT TRAIL */}
       {activeTab === "audit" ? (
-        <div className="overflow-hidden rounded-lg border border-[#E2E8F0] bg-white">
+        <div key="audit" className="animate-fade-up overflow-hidden rounded-lg border border-[#E2E8F0] bg-white">
           <div className="flex items-center gap-2 border-b border-[#E2E8F0] bg-[#F8FAFC] px-4 py-3 text-xs font-semibold text-[#1E293B]">
             <ClipboardList className="h-4 w-4" strokeWidth={1.75} />
             Transaction Activity &amp; Verification Log
@@ -1436,11 +1428,11 @@ export function TransactionDetailClient({
       {/* Amend Modal */}
       {amendingReport ? (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-[#1E293B]/45 p-4"
+          className="animate-backdrop-in fixed inset-0 z-50 flex items-center justify-center bg-[#1E293B]/45 p-4"
           role="dialog"
           aria-modal="true"
         >
-          <div className="w-full max-w-lg rounded-lg border border-[#E2E8F0] bg-white p-6 shadow-lg">
+          <div className="animate-modal-in w-full max-w-lg rounded-lg border border-[#E2E8F0] bg-white p-6 shadow-lg">
             <h3 className="text-base font-semibold text-[#1E293B]">
               Amend Published Report ({amendingReport.report_number})
             </h3>

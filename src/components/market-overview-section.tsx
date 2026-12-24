@@ -5,8 +5,6 @@ import { useRouter } from "next/navigation";
 import { RefreshCw, TrendingUp } from "lucide-react";
 import { isPriceStale } from "@/lib/market-metrics";
 import { formatNgn, formatUsd } from "@/lib/metrics";
-import { formatTimestamp } from "@/lib/utils";
-import { StatusBadge } from "@/components/status-badge";
 import type { CommodityPrice } from "@/types/database";
 
 interface MarketOverviewSectionProps {
@@ -50,14 +48,14 @@ export function MarketOverviewSection({
             : "";
         setFeedback({
           type: "info",
-          text: `Market data refreshed (${payload.fxSource}: 1 USD = ${formatNgn(payload.fxRate)}).${alertNote}`,
+          text: `Market data refreshed (1 USD = ${formatNgn(payload.fxRate)}).${alertNote}`,
         });
       }
       router.refresh();
     } catch {
       setFeedback({
         type: "warning",
-        text: "Network error while contacting market data providers. Showing cached snapshot.",
+        text: "Connection issue while refreshing market prices. Showing cached figures.",
       });
     } finally {
       setRefreshing(false);
@@ -77,7 +75,7 @@ export function MarketOverviewSection({
             type="button"
             onClick={handleRefresh}
             disabled={refreshing}
-            className="inline-flex items-center gap-1.5 rounded-md border border-[#CBD5E1] bg-white px-3 py-1.5 text-xs font-medium text-[#1E293B] transition-colors hover:bg-[#EDF2F7] active:scale-[0.98] disabled:opacity-60"
+            className="inline-flex items-center gap-1.5 rounded-md border border-[#CBD5E1] bg-white px-3 py-1.5 text-xs font-medium text-[#1E293B] transition-colors duration-150 hover:bg-[#EDF2F7] active:scale-[0.98] disabled:opacity-60"
           >
             <RefreshCw
               className={`h-3.5 w-3.5 ${refreshing ? "animate-spin" : ""}`}
@@ -92,8 +90,8 @@ export function MarketOverviewSection({
         <div
           className={
             feedback.type === "warning"
-              ? "rounded-md border border-[#E2E8F0] border-l-[3px] border-l-[#A16207] bg-white px-3 py-2 text-xs text-[#475569]"
-              : "rounded-md border border-[#CBD5E1] bg-[#EDF2F7] px-3 py-2 text-xs text-[#1E293B]"
+              ? "animate-fade-up rounded-md border border-[#E2E8F0] border-l-[3px] border-l-[#A16207] bg-white px-3 py-2 text-xs text-[#475569]"
+              : "animate-fade-up rounded-md border border-[#CBD5E1] bg-[#EDF2F7] px-3 py-2 text-xs text-[#1E293B]"
           }
         >
           {feedback.text}
@@ -112,20 +110,20 @@ export function MarketOverviewSection({
             return (
               <div
                 key={price.commodity_code}
-                className="rounded-lg border border-[#E2E8F0] bg-white p-5"
+                className="rounded-lg border border-[#E2E8F0] bg-white p-5 transition-colors duration-150 hover:border-[#CBD5E1]"
               >
-                <div className="flex items-start justify-between gap-2">
+                <div className="flex items-baseline justify-between gap-2">
                   <div>
                     <p className="text-sm font-semibold text-[#1E293B]">
                       {price.commodity_name}
                     </p>
                     <p className="text-xs text-[#64748B]">{price.unit}</p>
                   </div>
-                  <StatusBadge
-                    variant={price.is_simulated ? "neutral" : "verified"}
-                  >
-                    {price.is_simulated ? "Simulated / Reference" : "Live Market Data"}
-                  </StatusBadge>
+                  {price.is_simulated ? (
+                    <span className="text-[11px] font-medium text-[#64748B]">
+                      Simulated
+                    </span>
+                  ) : null}
                 </div>
 
                 <div className="mt-4 space-y-0.5">
@@ -133,24 +131,16 @@ export function MarketOverviewSection({
                     {formatNgn(Number(price.price_ngn_per_mt))}
                   </p>
                   <p className="tabular-nums text-xs text-[#475569]">
-                    {formatUsd(Number(price.price_usd_per_mt))} (FX: 1 USD ={" "}
+                    {formatUsd(Number(price.price_usd_per_mt))} (1 USD ={" "}
                     {formatNgn(Number(price.fx_rate_usd_ngn))})
                   </p>
                 </div>
 
-                <div className="mt-4 space-y-1 border-t border-[#E2E8F0] pt-3 text-[11px] text-[#64748B]">
-                  <p className="truncate" title={price.source_name}>
-                    Source: {price.source_name}
+                {stale ? (
+                  <p className="mt-3 text-[11px] font-medium text-[#A16207]">
+                    Cached snapshot is older than 12 hours.
                   </p>
-                  <p className="tabular-nums">
-                    Updated: {formatTimestamp(price.fetched_at)}
-                  </p>
-                  {stale ? (
-                    <p className="font-medium text-[#92400E]">
-                      Stale cached data (older than 12 hours)
-                    </p>
-                  ) : null}
-                </div>
+                ) : null}
               </div>
             );
           })}

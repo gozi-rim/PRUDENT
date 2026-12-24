@@ -16,7 +16,7 @@ export function MetricCard({
   mono = true,
 }: MetricCardProps) {
   return (
-    <div className="rounded-lg border border-[#E2E8F0] bg-white p-5">
+    <div className="rounded-lg border border-[#E2E8F0] bg-white p-5 transition-colors duration-150 hover:border-[#CBD5E1]">
       <p className="text-xs font-medium uppercase tracking-wide text-[#64748B]">
         {label}
       </p>
