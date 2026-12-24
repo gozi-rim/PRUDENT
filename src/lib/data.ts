@@ -1,10 +1,13 @@
 import { createClient } from "@/lib/supabase/server";
+import { refreshMarketPrices } from "@/lib/market-data";
 import {
   calculatePortfolioMetrics,
   calculateTransactionMetrics,
 } from "@/lib/metrics";
 import type {
   AuditLog,
+  CommodityPrice,
+  CommodityPriceHistory,
   EvidenceFile,
   Milestone,
   MonitoringReport,
@@ -52,6 +55,56 @@ export interface TransactionDetailData {
   recommendations: Recommendation[];
   auditLogs: AuditLog[];
   metrics: TransactionMetrics;
+  marketPrice: CommodityPrice | null;
+  priceHistory: CommodityPriceHistory[];
+}
+
+export interface MarketIntelligenceSnapshot {
+  prices: CommodityPrice[];
+  historyByCode: Record<string, CommodityPriceHistory[]>;
+}
+
+/**
+ * Loads cached commodity prices and historical series.
+ * Triggers a safe background refresh if live Soybeans data is missing or stale.
+ */
+export async function fetchMarketIntelligence(
+  commodityCodes?: string[]
+): Promise<MarketIntelligenceSnapshot> {
+  try {
+    await refreshMarketPrices({ force: false });
+  } catch {
+    // Serve cached snapshot gracefully when external APIs are unavailable
+  }
+
+  const supabase = await createClient();
+  let pricesQuery = supabase
+    .from("commodity_prices")
+    .select("*")
+    .order("commodity_name");
+  let historyQuery = supabase
+    .from("commodity_price_history")
+    .select("*")
+    .order("price_date", { ascending: true });
+
+  if (commodityCodes && commodityCodes.length > 0) {
+    pricesQuery = pricesQuery.in("commodity_code", commodityCodes);
+    historyQuery = historyQuery.in("commodity_code", commodityCodes);
+  }
+
+  const [pricesRes, historyRes] = await Promise.all([pricesQuery, historyQuery]);
+  const prices = (pricesRes.data ?? []) as CommodityPrice[];
+  const historyRows = (historyRes.data ?? []) as CommodityPriceHistory[];
+
+  const historyByCode: Record<string, CommodityPriceHistory[]> = {};
+  for (const row of historyRows) {
+    if (!historyByCode[row.commodity_code]) {
+      historyByCode[row.commodity_code] = [];
+    }
+    historyByCode[row.commodity_code].push(row);
+  }
+
+  return { prices, historyByCode };
 }
 
 /**
@@ -197,6 +250,8 @@ export async function fetchTransactionDetail(
     alertsRes,
     recommendationsRes,
     auditRes,
+    marketPriceRes,
+    priceHistoryRes,
   ] = await Promise.all([
     supabase
       .from("organizations")
@@ -237,6 +292,16 @@ export async function fetchTransactionDetail(
       .select("*")
       .eq("transaction_id", transaction.id)
       .order("created_at", { ascending: false }),
+    supabase
+      .from("commodity_prices")
+      .select("*")
+      .eq("commodity_code", transaction.commodity_code)
+      .maybeSingle(),
+    supabase
+      .from("commodity_price_history")
+      .select("*")
+      .eq("commodity_code", transaction.commodity_code)
+      .order("price_date", { ascending: true }),
   ]);
 
   const orgs = (orgsRes.data ?? []) as Organization[];
@@ -247,6 +312,8 @@ export async function fetchTransactionDetail(
   const alerts = (alertsRes.data ?? []) as RiskAlert[];
   const recommendations = (recommendationsRes.data ?? []) as Recommendation[];
   const auditLogs = (auditRes.data ?? []) as AuditLog[];
+  const marketPrice = (marketPriceRes.data as CommodityPrice | null) ?? null;
+  const priceHistory = (priceHistoryRes.data ?? []) as CommodityPriceHistory[];
 
   const metrics = calculateTransactionMetrics(transaction, repayments, reports);
 
@@ -262,5 +329,7 @@ export async function fetchTransactionDetail(
     recommendations,
     auditLogs,
     metrics,
+    marketPrice,
+    priceHistory,
   };
 }

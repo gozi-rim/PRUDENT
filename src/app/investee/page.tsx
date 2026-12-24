@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { AlertTriangle, Lock, ShieldCheck } from "lucide-react";
+import { AlertTriangle } from "lucide-react";
 import { requireUserContext } from "@/lib/auth";
 import { fetchPortfolioSnapshot } from "@/lib/data";
 import { formatNgn } from "@/lib/metrics";
@@ -53,42 +53,29 @@ export default async function InvesteeDashboardPage() {
           />
         </div>
 
-        {/* Authorized Investor Access Card (Contractual requirement) */}
-        <section className="rounded-lg border border-[#CBD5E1] bg-[#EDF2F7] p-5">
-          <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
-            <div className="flex items-start gap-3">
-              <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md bg-[#0F2942] text-white">
-                <Lock className="h-4 w-4" strokeWidth={1.75} />
-              </div>
-              <div>
-                <h2 className="text-sm font-semibold text-[#0F2942]">
-                  Authorized Investor Access
-                </h2>
-                <p className="mt-1 text-xs leading-relaxed text-[#475569]">
-                  While these records belong to your business, authorized investors listed below have contractually mandated read-only access while obligations remain active. Access cannot be unilaterally revoked from this portal.
-                </p>
-              </div>
-            </div>
-            <div className="flex flex-wrap gap-2">
-              {snapshot.authorizedInvestors.length === 0 ? (
-                <span className="rounded-md border border-[#CBD5E1] bg-white px-3 py-1 text-xs text-[#64748B]">
-                  No investors linked
+        {/* Authorized Investor Access */}
+        <section className="flex flex-col justify-between gap-2 rounded-lg border border-[#E2E8F0] bg-white px-5 py-3.5 sm:flex-row sm:items-center">
+          <div>
+            <h2 className="text-xs font-semibold uppercase tracking-wide text-[#64748B]">
+              Authorized Investor Access
+            </h2>
+            <p className="mt-0.5 text-xs text-[#475569]">
+              Contractual read-only access while obligations remain active.
+            </p>
+          </div>
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
+            {snapshot.authorizedInvestors.length === 0 ? (
+              <span className="text-xs text-[#64748B]">No investors linked</span>
+            ) : (
+              snapshot.authorizedInvestors.map((inv) => (
+                <span
+                  key={inv.id}
+                  className="whitespace-nowrap text-sm font-semibold text-[#1E293B]"
+                >
+                  {inv.name}
                 </span>
-              ) : (
-                snapshot.authorizedInvestors.map((inv) => (
-                  <div
-                    key={inv.id}
-                    className="inline-flex items-center gap-1.5 rounded-md border border-[#CBD5E1] bg-white px-3 py-1.5 text-xs font-medium text-[#0F2942]"
-                  >
-                    <ShieldCheck
-                      className="h-3.5 w-3.5 text-[#1E6B45]"
-                      strokeWidth={1.75}
-                    />
-                    {inv.name}
-                  </div>
-                ))
-              )}
-            </div>
+              ))
+            )}
           </div>
         </section>
 

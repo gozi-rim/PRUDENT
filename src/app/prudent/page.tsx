@@ -1,10 +1,11 @@
 import Link from "next/link";
 import { AlertTriangle, FileClock } from "lucide-react";
 import { requireUserContext } from "@/lib/auth";
-import { fetchPortfolioSnapshot } from "@/lib/data";
+import { fetchMarketIntelligence, fetchPortfolioSnapshot } from "@/lib/data";
 import { formatNgn } from "@/lib/metrics";
 import { createClient } from "@/lib/supabase/server";
 import { formatShortDate } from "@/lib/utils";
+import { MarketOverviewSection } from "@/components/market-overview-section";
 import { MetricCard } from "@/components/metric-card";
 import { NewTransactionModal } from "@/components/new-transaction-modal";
 import { PortalShell } from "@/components/portal-shell";
@@ -15,6 +16,7 @@ import type { Organization } from "@/types/database";
 export default async function PrudentDashboardPage() {
   const context = await requireUserContext(["prudent_admin"]);
   const snapshot = await fetchPortfolioSnapshot();
+  const market = await fetchMarketIntelligence();
 
   const supabase = await createClient();
   const { data: orgsData } = await supabase
@@ -74,6 +76,12 @@ export default async function PrudentDashboardPage() {
             sublabel="Hidden from investors"
           />
         </div>
+
+        <MarketOverviewSection
+          prices={market.prices}
+          canRefresh={true}
+          title="Commodity Market Intelligence"
+        />
 
         <section className="space-y-3">
           <div className="flex items-center justify-between">

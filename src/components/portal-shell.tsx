@@ -9,7 +9,8 @@ import {
   LayoutDashboard,
   LogOut,
   Menu,
-  ShieldCheck,
+  PanelLeftClose,
+  PanelLeftOpen,
   X,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
@@ -42,7 +43,7 @@ function getNavItems(role: UserRole): NavItem[] {
   return [{ href: "/investee", label: "Transactions", icon: "dashboard" }];
 }
 
-function roleBadgeLabel(role: UserRole): string {
+function roleLabel(role: UserRole): string {
   if (role === "prudent_admin") return "Prudent Admin";
   if (role === "investor") return "Investor Portal";
   return "Investee Portal";
@@ -63,6 +64,7 @@ export function PortalShell({
 }: PortalShellProps) {
   const pathname = usePathname();
   const router = useRouter();
+  const [sidebarOpen, setSidebarOpen] = useState(true);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [signingOut, setSigningOut] = useState(false);
   const navItems = getNavItems(role);
@@ -94,25 +96,20 @@ export function PortalShell({
         <div className="flex items-center justify-between border-b border-white/10 px-5 py-5">
           <Link
             href={navItems[0]?.href ?? "/"}
-            className="flex items-center gap-2.5"
+            className="block"
             onClick={() => setMobileOpen(false)}
           >
-            <div className="flex h-8 w-8 items-center justify-center rounded-md bg-white/10">
-              <ShieldCheck className="h-4 w-4 text-white" strokeWidth={1.75} />
-            </div>
-            <div>
-              <p className="text-sm font-semibold leading-tight tracking-tight">
-                Prudent Monitoring
-              </p>
-              <p className="text-[11px] text-slate-300">
-                {roleBadgeLabel(role)}
-              </p>
-            </div>
+            <p className="text-sm font-semibold leading-tight tracking-tight text-white">
+              Prudent Monitoring
+            </p>
+            <p className="mt-0.5 text-[11px] text-slate-300">
+              {roleLabel(role)}
+            </p>
           </Link>
           <button
             type="button"
             onClick={() => setMobileOpen(false)}
-            className="rounded-md p-1 text-slate-300 hover:bg-white/10 hover:text-white lg:hidden"
+            className="rounded-md p-1 text-slate-300 transition-colors hover:bg-white/10 hover:text-white active:scale-[0.98] lg:hidden"
             aria-label="Close navigation menu"
           >
             <X className="h-5 w-5" strokeWidth={1.75} />
@@ -167,46 +164,74 @@ export function PortalShell({
 
   return (
     <div className="min-h-screen bg-[#F7F9FB]">
-      {/* Desktop sidebar */}
-      <aside className="fixed inset-y-0 left-0 z-30 hidden w-60 lg:block">
+      {/* Retractable desktop sidebar */}
+      <aside
+        aria-hidden={!sidebarOpen}
+        className={cn(
+          "fixed inset-y-0 left-0 z-30 hidden w-60 transition-transform duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] lg:block",
+          sidebarOpen ? "translate-x-0" : "-translate-x-full"
+        )}
+      >
         {sidebarContent}
       </aside>
 
-      {/* Mobile drawer */}
-      {mobileOpen ? (
-        <div className="fixed inset-0 z-40 flex lg:hidden">
-          <div
-            className="fixed inset-0 bg-[#1E293B]/40"
-            onClick={() => setMobileOpen(false)}
-          />
-          <aside className="relative z-50 w-64 max-w-[80vw] shadow-lg">
-            {sidebarContent}
-          </aside>
-        </div>
-      ) : null}
+      {/* Animated mobile slide-over drawer */}
+      <div
+        className={cn(
+          "fixed inset-0 z-40 flex lg:hidden transition-opacity duration-200 ease-[cubic-bezier(0.16,1,0.3,1)]",
+          mobileOpen
+            ? "pointer-events-auto opacity-100"
+            : "pointer-events-none opacity-0"
+        )}
+        aria-hidden={!mobileOpen}
+      >
+        <div
+          className="fixed inset-0 bg-[#1E293B]/40"
+          onClick={() => setMobileOpen(false)}
+        />
+        <aside
+          className={cn(
+            "relative z-50 w-64 max-w-[80vw] shadow-lg transition-transform duration-200 ease-[cubic-bezier(0.16,1,0.3,1)]",
+            mobileOpen ? "translate-x-0" : "-translate-x-full"
+          )}
+        >
+          {sidebarContent}
+        </aside>
+      </div>
 
-      <div className="lg:pl-60">
-        <header className="sticky top-0 z-20 flex h-14 items-center justify-between border-b border-[#E2E8F0] bg-white px-4 sm:px-6">
+      <div
+        className={cn(
+          "transition-[padding] duration-200 ease-[cubic-bezier(0.16,1,0.3,1)]",
+          sidebarOpen ? "lg:pl-60" : "lg:pl-0"
+        )}
+      >
+        <header className="sticky top-0 z-20 flex h-14 items-center border-b border-[#E2E8F0] bg-white px-4 sm:px-6">
           <div className="flex items-center gap-3">
             <button
               type="button"
               onClick={() => setMobileOpen(true)}
-              className="rounded-md p-1.5 text-[#475569] hover:bg-[#F1F5F9] lg:hidden"
+              className="rounded-md p-1.5 text-[#475569] transition-colors hover:bg-[#F1F5F9] hover:text-[#1E293B] active:scale-[0.98] lg:hidden"
               aria-label="Open navigation menu"
+              aria-expanded={mobileOpen}
             >
               <Menu className="h-5 w-5" strokeWidth={1.75} />
             </button>
-            <div className="flex items-center gap-2">
-              <span className="rounded-md border border-[#CBD5E1] bg-[#F0F4F8] px-2 py-0.5 text-xs font-medium text-[#0F2942]">
-                {roleBadgeLabel(role)}
-              </span>
-              <span className="hidden text-sm text-[#475569] sm:inline">
-                {organizationName}
-              </span>
-            </div>
-          </div>
-          <div className="text-right text-xs text-[#64748B]">
-            Independent Verification Platform
+            <button
+              type="button"
+              onClick={() => setSidebarOpen((open) => !open)}
+              className="hidden rounded-md p-1.5 text-[#475569] transition-colors hover:bg-[#F1F5F9] hover:text-[#1E293B] active:scale-[0.98] lg:inline-flex"
+              aria-label={sidebarOpen ? "Collapse sidebar" : "Expand sidebar"}
+              aria-expanded={sidebarOpen}
+            >
+              {sidebarOpen ? (
+                <PanelLeftClose className="h-5 w-5" strokeWidth={1.75} />
+              ) : (
+                <PanelLeftOpen className="h-5 w-5" strokeWidth={1.75} />
+              )}
+            </button>
+            <span className="text-sm font-medium text-[#1E293B]">
+              {organizationName}
+            </span>
           </div>
         </header>
 

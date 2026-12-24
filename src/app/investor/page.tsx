@@ -1,8 +1,9 @@
 import Link from "next/link";
-import { AlertTriangle, CheckCircle2, ShieldCheck } from "lucide-react";
+import { AlertTriangle, CheckCircle2 } from "lucide-react";
 import { requireUserContext } from "@/lib/auth";
-import { fetchPortfolioSnapshot } from "@/lib/data";
+import { fetchMarketIntelligence, fetchPortfolioSnapshot } from "@/lib/data";
 import { formatNgn } from "@/lib/metrics";
+import { MarketOverviewSection } from "@/components/market-overview-section";
 import { MetricCard } from "@/components/metric-card";
 import { PortalShell } from "@/components/portal-shell";
 import { AlertSeverityBadge } from "@/components/status-badge";
@@ -11,6 +12,13 @@ import { TransactionsTable } from "@/components/transactions-table";
 export default async function InvestorDashboardPage() {
   const context = await requireUserContext(["investor"]);
   const snapshot = await fetchPortfolioSnapshot();
+  const commodityCodes = Array.from(
+    new Set(snapshot.rows.map((r) => r.transaction.commodity_code))
+  );
+  const market =
+    commodityCodes.length > 0
+      ? await fetchMarketIntelligence(commodityCodes)
+      : { prices: [], historyByCode: {} };
 
   return (
     <PortalShell
@@ -25,16 +33,6 @@ export default async function InvestorDashboardPage() {
           </h1>
           <p className="mt-1 text-sm text-[#475569]">
             Consolidated oversight of transactions contractually shared with your organization.
-          </p>
-        </div>
-
-        <div className="flex items-start gap-2.5 rounded-md border border-[#CBD5E1] bg-[#EDF2F7] px-4 py-3 text-xs text-[#1E293B]">
-          <ShieldCheck
-            className="mt-0.5 h-4 w-4 shrink-0"
-            strokeWidth={1.75}
-          />
-          <p>
-            Showing verified and published monitoring records only. Unverified draft reports are strictly excluded from all portfolio figures and risk metrics.
           </p>
         </div>
 
@@ -62,6 +60,14 @@ export default async function InvestorDashboardPage() {
             sublabel={`${snapshot.portfolio.atRiskTransactionCount} transaction(s) flagged`}
           />
         </div>
+
+        {market.prices.length > 0 ? (
+          <MarketOverviewSection
+            prices={market.prices}
+            canRefresh={false}
+            title="Relevant Commodity Market Prices"
+          />
+        ) : null}
 
         <section className="space-y-3">
           <h2 className="text-sm font-semibold text-[#1E293B]">

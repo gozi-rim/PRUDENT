@@ -11,13 +11,14 @@ import {
   Download,
   FileClock,
   FileText,
-  Lock,
   Paperclip,
   Plus,
   Upload,
 } from "lucide-react";
-import { formatNgn } from "@/lib/metrics";
+import { calculateMarketExposure, isPriceStale } from "@/lib/market-metrics";
+import { formatNgn, formatUsd } from "@/lib/metrics";
 import { cn, formatShortDate, formatTimestamp } from "@/lib/utils";
+import { MarketPriceChart } from "@/components/market-price-chart";
 import { MetricCard } from "@/components/metric-card";
 import {
   AlertSeverityBadge,
@@ -36,7 +37,13 @@ interface TransactionDetailClientProps {
   backPath: string;
 }
 
-type TabKey = "monitoring" | "risks" | "repayments" | "milestones" | "audit";
+type TabKey =
+  | "monitoring"
+  | "risks"
+  | "repayments"
+  | "milestones"
+  | "market"
+  | "audit";
 
 export function TransactionDetailClient({
   detail,
@@ -422,8 +429,17 @@ export function TransactionDetailClient({
     },
     { key: "repayments", label: "Repayments", count: detail.repayments.length },
     { key: "milestones", label: "Milestones", count: detail.milestones.length },
+    { key: "market", label: "Market Intelligence" },
     { key: "audit", label: "Audit Trail", count: detail.auditLogs.length },
   ];
+
+  const marketExposure = detail.marketPrice
+    ? calculateMarketExposure(
+        transaction,
+        metrics.verifiedActualProcurementMt,
+        detail.marketPrice
+      )
+    : null;
 
   return (
     <div className="space-y-6">
@@ -465,17 +481,6 @@ export function TransactionDetailClient({
           </div>
         </div>
       </div>
-
-      {userRole === "investee" ? (
-        <div className="flex items-start gap-2.5 rounded-md border border-[#CBD5E1] bg-[#EDF2F7] px-4 py-3 text-xs text-[#0F2942]">
-          <Lock className="mt-0.5 h-4 w-4 shrink-0" strokeWidth={1.75} />
-          <p>
-            Read-only record maintained by Prudent Monitoring. Authorized investor{" "}
-            <strong>{detail.investorOrg?.name}</strong> has contractually mandated
-            access while financial obligations remain active.
-          </p>
-        </div>
-      ) : null}
 
       {banner ? (
         <div
@@ -1255,7 +1260,127 @@ export function TransactionDetailClient({
         </div>
       ) : null}
 
-      {/* TAB 5: AUDIT TRAIL */}
+      {/* TAB 5: MARKET INTELLIGENCE */}
+      {activeTab === "market" ? (
+        <div className="space-y-5">
+          {!detail.marketPrice || !marketExposure ? (
+            <div className="rounded-lg border border-[#E2E8F0] bg-white p-8 text-center text-sm text-[#64748B]">
+              No market price benchmark is configured for {transaction.commodity_name} yet.
+            </div>
+          ) : (
+            <>
+              <div className="rounded-lg border border-[#E2E8F0] bg-white p-5">
+                <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-start">
+                  <div>
+                    <div className="flex flex-wrap items-center gap-2">
+                      <h2 className="text-sm font-semibold text-[#1E293B]">
+                        {detail.marketPrice.commodity_name} Benchmark Price
+                      </h2>
+                      <StatusBadge
+                        variant={
+                          detail.marketPrice.is_simulated ? "neutral" : "verified"
+                        }
+                      >
+                        {detail.marketPrice.is_simulated
+                          ? "Simulated / Reference Data"
+                          : "Live Market Data"}
+                      </StatusBadge>
+                    </div>
+                    <p className="mt-1 text-xs text-[#64748B]">
+                      Source: {detail.marketPrice.source_name} | Unit:{" "}
+                      {detail.marketPrice.unit}
+                    </p>
+                    <p className="mt-0.5 tabular-nums text-xs text-[#64748B]">
+                      Last updated: {formatTimestamp(detail.marketPrice.fetched_at)}{" "}
+                      | FX: 1 USD = {formatNgn(Number(detail.marketPrice.fx_rate_usd_ngn))}
+                    </p>
+                  </div>
+                  <div className="text-left sm:text-right">
+                    <p className="tabular-nums text-2xl font-semibold tracking-tight text-[#1E293B]">
+                      {formatNgn(marketExposure.prevailingPriceNgnPerMt)}
+                    </p>
+                    <p className="tabular-nums text-xs text-[#475569]">
+                      {formatUsd(marketExposure.prevailingPriceUsdPerMt)} per MT
+                    </p>
+                  </div>
+                </div>
+
+                {isPriceStale(detail.marketPrice.fetched_at, 12) ? (
+                  <div className="mt-3 flex items-center gap-2 rounded-md border border-[#E2E8F0] bg-[#F7F9FB] px-3 py-2 text-xs text-[#475569]">
+                    <span
+                      className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#A16207]"
+                      aria-hidden="true"
+                    />
+                    Cached snapshot is older than 12 hours. Refresh market data from the Prudent portal when external feeds are reachable.
+                  </div>
+                ) : null}
+
+                {marketExposure.isAdversePriceAlertTriggered ? (
+                  <div className="mt-3 flex items-center gap-2 rounded-md border border-[#E2E8F0] border-l-[3px] border-l-[#991B1B] bg-white px-3 py-2 text-xs text-[#991B1B]">
+                    Prevailing market price is{" "}
+                    {marketExposure.priceDropBelowProjectedPct.toFixed(1)}% below
+                    projected selling price (exceeds the{" "}
+                    {transaction.price_alert_threshold_pct ?? 10}% threshold).
+                  </div>
+                ) : null}
+              </div>
+
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+                <MetricCard
+                  label="Procurement Price"
+                  value={
+                    marketExposure.procurementPriceNgnPerMt !== null
+                      ? formatNgn(marketExposure.procurementPriceNgnPerMt)
+                      : "N/A"
+                  }
+                  sublabel="Per metric tonne"
+                />
+                <MetricCard
+                  label="Projected Selling Price"
+                  value={
+                    marketExposure.projectedSellingPriceNgnPerMt !== null
+                      ? formatNgn(marketExposure.projectedSellingPriceNgnPerMt)
+                      : "N/A"
+                  }
+                  sublabel="Target exit price per MT"
+                />
+                <MetricCard
+                  label="Est. Unit Margin"
+                  value={
+                    marketExposure.estimatedUnitMarginNgn !== null
+                      ? formatNgn(marketExposure.estimatedUnitMarginNgn)
+                      : "N/A"
+                  }
+                  tone={
+                    marketExposure.estimatedUnitMarginNgn !== null &&
+                    marketExposure.estimatedUnitMarginNgn < 0
+                      ? "risk"
+                      : "verified"
+                  }
+                  sublabel={
+                    marketExposure.estimatedMarginPct !== null
+                      ? `${marketExposure.estimatedMarginPct}% vs procurement cost`
+                      : "Prevailing minus procurement"
+                  }
+                />
+                <MetricCard
+                  label="Est. Inventory Value"
+                  value={formatNgn(marketExposure.estimatedInventoryValueNgn)}
+                  sublabel={`Based on ${marketExposure.valuationVolumeMt} MT`}
+                />
+              </div>
+
+              <MarketPriceChart
+                commodityName={detail.marketPrice.commodity_name}
+                history={detail.priceHistory}
+                isSimulated={detail.marketPrice.is_simulated}
+              />
+            </>
+          )}
+        </div>
+      ) : null}
+
+      {/* TAB 6: AUDIT TRAIL */}
       {activeTab === "audit" ? (
         <div className="overflow-hidden rounded-lg border border-[#E2E8F0] bg-white">
           <div className="flex items-center gap-2 border-b border-[#E2E8F0] bg-[#F8FAFC] px-4 py-3 text-xs font-semibold text-[#1E293B]">
