@@ -122,9 +122,13 @@ async function verify() {
   );
 
   const { data: alphaOrgs } = await alpha.from("organizations").select("name, type");
-  assert.ok(
-    (alphaOrgs ?? []).some((o) => o.name === "Investor A"),
-    "Alpha Commodities must be able to read assigned Investor A organization name"
+  const alphaInvestorOrgs = ((alphaOrgs ?? []) as Array<{ name: string; type: string }>)
+    .filter((o) => o.type === "investor")
+    .map((o) => o.name);
+  assert.deepEqual(
+    alphaInvestorOrgs,
+    ["Investor A"],
+    "Alpha Commodities must see ONLY Investor A under Authorized Investor Access"
   );
 
   const { error: insertReportErr } = await alpha.from("monitoring_reports").insert({
